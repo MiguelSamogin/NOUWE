@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOUWE | Inteligência que executa</title>
+  <meta name="claude:search" content="Site institucional da NOUWE, plataforma de gestão para profissionais da saúde. Apresenta agenda, comunicação com pacientes, notas fiscais, integração bancária, financeiro e inteligência artificial, com demonstrações animadas e modos claro e escuro.">
+  <meta name="description" content="NOUWE é a secretária inteligente de quem atende em saúde. Agenda, pacientes, notas fiscais e financeiro trabalhando juntos, no celular.">
+  <meta name="theme-color" content="#07050e">
+  <meta property="og:title" content="NOUWE | Inteligência que executa">
+  <meta property="og:description" content="Sua secretária inteligente. Sua gestão no automático.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/simbolo-nouwe.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Antes da primeira pintura: marca que há JavaScript e aplica o tema salvo (o padrão é o escuro). */
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('nouwe-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) { }
+  </script>
+</head>
+
+<body>
+
+  <!-- Ícones: um único conjunto, usado com <use href="#i-..."> -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-inicio" viewBox="0 0 24 24">
+      <path d="M4 11.2 12 4.5l8 6.7V20h-5.2v-5.5H9.2V20H4z" />
+    </symbol>
+    <symbol id="i-agenda" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2" />
+    </symbol>
+    <symbol id="i-receber" viewBox="0 0 24 24">
+      <path d="M12 3.5v11M7.8 10.5 12 14.7l4.2-4.2M3.5 15v4.5h17V15" />
+    </symbol>
+    <symbol id="i-pagar" viewBox="0 0 24 24">
+      <path d="M12 15V4M7.8 8 12 3.8 16.2 8M3.5 15v4.5h17V15" />
+    </symbol>
+    <symbol id="i-linha" viewBox="0 0 24 24">
+      <rect x="3.5" y="4" width="4.2" height="15" rx="1.4" />
+      <rect x="10" y="4" width="4.2" height="10" rx="1.4" />
+      <rect x="16.5" y="4" width="4.2" height="6.5" rx="1.4" />
+    </symbol>
+    <symbol id="i-nota" viewBox="0 0 24 24">
+      <path d="M6 3h9l4 4v14H6zM14.5 3v5H19M9 12.5h6.5M9 16.5h6.5" />
+    </symbol>
+    <symbol id="i-previsao" viewBox="0 0 24 24">
+      <path d="m3.5 16.5 5.8-5.8 3.8 3.8 7.4-7.4M15 7h5.5v5.5" />
+    </symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24">
+      <path d="M4 4v16h16.5M8.5 16v-4M12.5 16V8M16.5 16v-6" />
+    </symbol>
+    <symbol id="i-dinheiro" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15 8.8h-4.4a1.6 1.6 0 0 0 0 3.2h2.8a1.6 1.6 0 0 1 0 3.2H9M12 7v10" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24">
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4" />
+    </symbol>
+    <symbol id="i-conta" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" />
+    </symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24">
+      <path d="M4 5h16v11.5H10.5L6 20v-3.5H4zM8 9.3h8M8 12.5h5" />
+    </symbol>
+    <symbol id="i-banco" viewBox="0 0 24 24">
+      <path d="M3.5 9.5 12 4l8.5 5.5zM5.5 9.5v8M10 9.5v8M14 9.5v8M18.5 9.5v8M3.5 20.5h17" />
+    </symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24">
+      <path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2h.01" />
+    </symbol>
+    <symbol id="i-certo" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.6 4.6L19 7.5" />
+    </symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24">
+      <path d="m9 6 6 6-6 6" />
+    </symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.4" fill="currentColor" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+    </symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z" />
+    </symbol>
+    <symbol id="i-repetir" viewBox="0 0 24 24">
+      <path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8.5h4" />
+    </symbol>
+    <symbol id="simbolo" viewBox="76 74 1000 658">
+      <g fill="none" stroke="#9b80ef" stroke-width="95" stroke-linecap="round">
+        <path d="M177 628V342A182 182 0 0 1 481 207L803 499" />
+        <path d="M377 351 684 636A177 177 0 0 0 979 505V171" />
+      </g>
+      <g fill="#9b80ef" stroke="none">
+        <circle cx="180" cy="628" r="104" />
+        <circle cx="979" cy="171" r="97" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Fundo vivo de todo o site: ver fundo.js -->
+  <div class="fundo-base" aria-hidden="true"><canvas id="fundo"></canvas></div>
+
+  <!-- 1. ABERTURA ====================================================== -->
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <div class="abertura-marca" id="abertura-marca">
+      <svg class="abertura-simbolo" viewBox="0 0 326 58">
+        <g transform="translate(0 1.3) scale(.084) translate(-76 -74)">
+          <g fill="none" stroke="#9b80ef" stroke-width="95" stroke-linecap="round">
+            <path class="ab-traco" pathLength="1" d="M177 628V342A182 182 0 0 1 481 207L803 499" />
+            <path class="ab-traco" pathLength="1" d="M979 171V505A177 177 0 0 1 684 636L377 351" />
+          </g>
+          <g fill="#9b80ef">
+            <circle class="ab-ponto" cx="180" cy="628" r="104" />
+            <circle class="ab-ponto" cx="979" cy="171" r="97" />
+          </g>
+        </g>
+        <path class="ab-divisa" pathLength="1" d="M101 .5V57" stroke="#8a8798" stroke-opacity=".6" />
+      </svg>
+      <img class="abertura-nome so-escuro" src="assets/nome-nouwe.svg" alt=""><img class="abertura-nome so-claro" src="assets/nome-nouwe-claro.svg" alt="">
+      <svg class="abertura-slogan" viewBox="0 0 326 58">
+        <g transform="translate(118 5.4) scale(.2165) translate(0 202)">
+          <path d="M8 0V-32H13V0Z" />
+          <path d="M33 0V-32H39L56 -9V-32H61V0H56L38 -24V0Z" />
+          <path d="M88 0V-27H78V-32H103V-27H93V0Z" />
+          <path d="M120 0V-32H140V-27H125V-19H138V-14H125V-5H140V0Z" />
+          <path d="M159 0V-32H165V-5H179V0Z" />
+          <path d="M196 0V-32H201V0Z" />
+          <path d="M236 1Q231 1 227 -2Q223 -4 221 -7Q219 -11 219 -16Q219 -21 221 -25Q223 -28 227 -31Q231 -33 236 -33Q239 -33 241 -32Q244 -31 246 -30Q248 -28 249 -26L245 -23Q244 -25 242 -26Q241 -27 239 -27Q238 -28 236 -28Q233 -28 230 -26Q228 -25 226 -22Q225 -20 225 -16Q225 -13 226 -10Q227 -7 230 -6Q233 -4 236 -4Q239 -4 241 -5Q243 -6 244 -8Q245 -10 245 -13H238V-17H251V-13Q250 -9 249 -6Q247 -3 243 -1Q240 1 236 1Z" />
+          <path d="M268 0V-32H288V-27H273V-19H286V-14H273V-5H288V0ZM281 -35 275 -41V-41H281L286 -35ZM269 -35 275 -41H281V-41L274 -35Z" />
+          <path d="M308 0V-32H313L330 -9V-32H335V0H330L313 -24V0Z" />
+          <path d="M369 1Q365 1 361 -2Q358 -4 355 -7Q353 -11 353 -16Q353 -21 355 -25Q358 -28 361 -31Q365 -33 369 -33Q372 -33 375 -32Q378 -30 380 -29Q382 -27 383 -24L379 -22Q378 -24 376 -25Q375 -26 373 -27Q371 -28 369 -28Q366 -28 364 -26Q362 -25 360 -22Q359 -20 359 -16Q359 -13 360 -10Q362 -7 364 -6Q366 -4 369 -4Q371 -4 373 -5Q375 -6 376 -7Q378 -9 379 -11L384 -9Q382 -6 380 -4Q378 -2 375 -1Q373 1 369 1Z" />
+          <path d="M401 0V-32H406V0Z" />
+          <path d="M423 0 436 -32H441L454 0H449L445 -8H432L429 0ZM434 -13H444L439 -26Z" />
+          <path d="M521 2 517 -2Q515 -1 513 -0Q511 1 509 1Q504 1 500 -2Q496 -4 494 -7Q492 -11 492 -16Q492 -20 493 -23Q495 -26 497 -28Q499 -30 502 -32Q505 -33 508 -33Q513 -33 517 -31Q521 -28 523 -25Q525 -21 525 -16Q525 -13 524 -10Q523 -7 521 -5L524 -1ZM509 -4Q510 -4 511 -5Q512 -5 513 -6L509 -10L513 -13L517 -9Q518 -10 519 -12Q519 -14 519 -16Q519 -20 518 -22Q516 -25 514 -26Q512 -28 508 -28Q505 -28 503 -26Q500 -25 499 -22Q498 -20 498 -16Q498 -13 499 -10Q500 -7 503 -6Q505 -4 509 -4Z" />
+          <path d="M555 1Q551 1 548 -1Q545 -2 544 -5Q542 -8 542 -12V-32H548V-12Q548 -10 549 -8Q549 -6 551 -5Q553 -4 555 -4Q557 -4 559 -5Q561 -6 562 -8Q563 -10 563 -12V-32H568V-12Q568 -8 566 -5Q565 -2 562 -1Q559 1 555 1Z" />
+          <path d="M587 0V-32H607V-27H593V-19H606V-14H593V-5H607V0Z" />
+          <path d="M650 0V-32H670V-27H656V-19H668V-14H656V-5H670V0Z" />
+          <path d="M686 0 698 -16 687 -32H693L701 -21L709 -32H715L704 -16L716 0H709L701 -12L693 0Z" />
+          <path d="M732 0V-32H752V-27H738V-19H750V-14H738V-5H752V0Z" />
+          <path d="M786 1Q781 1 777 -2Q774 -4 772 -7Q770 -11 770 -16Q770 -21 772 -25Q774 -28 777 -31Q781 -33 786 -33Q789 -33 791 -32Q794 -30 796 -29Q798 -27 800 -24L795 -22Q794 -24 793 -25Q791 -26 789 -27Q788 -28 786 -28Q783 -28 780 -26Q778 -25 776 -22Q775 -20 775 -16Q775 -13 776 -10Q778 -7 780 -6Q783 -4 786 -4Q788 -4 789 -5Q791 -6 793 -7Q794 -9 795 -11L800 -9Q799 -6 796 -4Q794 -2 792 -1Q789 1 786 1Z" />
+          <path d="M830 1Q826 1 823 -1Q820 -2 818 -5Q817 -8 817 -12V-32H822V-12Q822 -10 823 -8Q824 -6 826 -5Q827 -4 830 -4Q832 -4 834 -5Q835 -6 836 -8Q837 -10 837 -12V-32H843V-12Q843 -8 841 -5Q839 -2 836 -1Q833 1 830 1Z" />
+          <path d="M869 0V-27H859V-32H884V-27H874V0Z" />
+          <path d="M897 0 910 -32H916L929 0H923L920 -8H906L903 0ZM908 -13H918L913 -26Z" />
+          <path d="M947 1Q945 1 944 -0Q943 -1 943 -3Q943 -4 944 -5Q945 -6 947 -6Q948 -6 949 -5Q950 -4 950 -3Q950 -1 949 -0Q948 1 947 1Z" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- 2. CABEÇALHO ===================================================== -->
+  <header class="topo" id="topo">
+    <div class="barra" id="barra">
+      <a class="marca" href="#inicio" aria-label="NOUWE, voltar ao início"><img class="so-escuro" src="assets/logo-nouwe.svg" width="326" height="58" alt=""><img class="so-claro" src="assets/logo-nouwe-claro.svg" width="326" height="58" alt=""></a>
+      <nav class="topo-nav" aria-label="Seções do site">
+        <a href="#plataforma">Plataforma</a><a href="#funcionalidades">Funcionalidades</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a><a href="#para-quem">Para quem é</a>
+      </nav>
+      <a class="botao botao-topo" href="#comecar">Conheça a NOUWE</a>
+    </div>
+    <button class="hamburguer" type="button" id="hamburguer" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><span></span><span></span></button>
+    <div class="tema" id="tema" role="group" aria-label="Aparência do site"><i class="tema-foco"></i>
+      <button type="button" data-aplica="claro" aria-label="Modo claro" aria-pressed="false"><svg class="ico">
+          <use href="#i-sol" />
+        </svg></button>
+      <button type="button" data-aplica="escuro" aria-label="Modo escuro" aria-pressed="true"><svg class="ico">
+          <use href="#i-lua" />
+        </svg></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="#plataforma">Plataforma</a><a href="#funcionalidades">Funcionalidades</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a><a href="#para-quem">Para quem é</a>
+      <a class="botao" href="#comecar">Conheça a NOUWE</a>
+    </nav>
+    <svg class="menu-simbolo" aria-hidden="true">
+      <use href="#simbolo" />
+    </svg>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- 3. PRIMEIRA SEÇÃO ================================================ -->
+    <section class="hero" id="inicio">
+      <div class="hero-dentro larg">
+        <div class="hero-texto">
+          <h1><span class="linha"><span>Sua secretária inteligente.</span></span> <span class="linha"><span>Sua gestão no automático.</span></span></h1>
+          <p class="intro">Agenda, pacientes, notas fiscais e financeiro trabalhando juntos. Deixe a inteligência artificial cuidar da operação enquanto você cuida das pessoas.</p>
+          <div class="acoes"><a class="botao" href="#plataforma">Conheça a plataforma</a><a class="botao vazado" href="#funcionalidades">Veja como funciona</a></div>
+        </div>
+        <div class="palco" id="palco" role="img" aria-label="Aplicativo NOUWE aberto no celular, com avisos de atendimento agendado, recebimento identificado, nota fiscal emitida, assistente trabalhando e resumo financeiro atualizado. Dados fictícios.">
+          <div class="palco-3d" aria-hidden="true">
+            <div class="fone" id="fone-hero">
+              <div class="fone-tela">
+                <div class="app-topo"><b>Clínica Demonstração</b><span class="app-sino"><svg class="ico">
+                      <use href="#i-sino" />
+                    </svg></span><svg class="ico">
+                    <use href="#i-conta" />
+                  </svg></div>
+                <div class="app-corpo">
+                  <p class="app-oi">Boa tarde, Marina</p>
+                  <p class="app-sub">Quarta-feira. 5 atendimentos hoje.</p>
+                  <div class="app-prox"><b class="app-hora">16:30</b><span><small>Próximo, em 26 min</small><strong>Helena Prado</strong></span></div>
+                  <div class="app-atalhos"><span><svg class="ico">
+                        <use href="#i-agenda" />
+                      </svg>Meu dia</span><span><svg class="ico">
+                        <use href="#i-pessoas" />
+                      </svg>Pacientes</span><span><svg class="ico">
+                        <use href="#i-receber" />
+                      </svg>Receber</span><span><svg class="ico">
+                        <use href="#i-pagar" />
+                      </svg>Pagar</span><span><svg class="ico">
+                        <use href="#i-linha" />
+                      </svg>Linha do tempo</span><span><svg class="ico">
+                        <use href="#i-nota" />
+                      </svg>Notas</span><span><svg class="ico">
+                        <use href="#i-previsao" />
+                      </svg>Previsão</span><span><svg class="ico">
+                        <use href="#i-analytics" />
+                      </svg>Analytics</span></div>
+                  <div class="app-cartao app-pendencias">
+                    <p class="app-cab">Precisa de você <i id="hero-conta">3</i></p>
+                    <div class="app-pend" data-resolve="recebimento"><i class="app-ic"><svg class="ico">
+                          <use href="#i-dinheiro" />
+                        </svg></i><span>1 atendimento sem receber<b>R$ 250,00</b></span></div>
+                    <div class="app-pend" data-resolve="nota"><i class="app-ic"><svg class="ico">
+                          <use href="#i-nota" />
+                        </svg></i><span>1 nota de serviço para emitir<b>R$ 250,00</b></span></div>
+                    <div class="app-pend"><i class="app-ic rosa"><svg class="ico">
+                          <use href="#i-receber" />
+                        </svg></i><span>1 conta a receber atrasada<b class="neg">R$ 180,00</b></span></div>
+                  </div>
+                </div>
+                <div class="app-barra"><span class="ativo"><svg class="ico">
+                      <use href="#i-inicio" />
+                    </svg>Início</span><span><svg class="ico">
+                      <use href="#i-agenda" />
+                    </svg>Agenda</span><i><svg class="ico">
+                      <use href="#i-mais" />
+                    </svg></i><span><svg class="ico">
+                      <use href="#i-dinheiro" />
+                    </svg>Financeiro</span><span><svg class="ico">
+                      <use href="#i-menu" />
+                    </svg>Menu</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="avisos" aria-hidden="true">
+            <div class="aviso a1" data-prof="1.2"><i class="aviso-ic"><svg class="ico">
+                  <use href="#i-agenda" />
+                </svg></i><span><b>Novo atendimento agendado</b>Helena Prado, amanhã às 14:00</span></div>
+            <div class="aviso a2" data-prof=".7" data-evento="recebimento"><i class="aviso-ic"><svg class="ico">
+                  <use href="#i-receber" />
+                </svg></i><span><b>Recebimento identificado</b><em class="pos">+ R$ 250,00</em> por Pix</span></div>
+            <div class="aviso a3" data-prof="1.5" data-evento="nota"><i class="aviso-ic"><svg class="ico">
+                  <use href="#i-nota" />
+                </svg></i><span><b>Nota fiscal emitida</b>NFS-e autorizada</span></div>
+            <div class="aviso a4" data-prof=".9"><i class="aviso-ic"><svg class="ico-simb">
+                  <use href="#simbolo" />
+                </svg></i><span><b>Assistente de IA trabalhando</b><span class="ondas"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></span></span></div>
+            <div class="aviso a5" data-prof="1.3"><span><b>Resumo financeiro atualizado</b><svg class="mini-graf" viewBox="0 0 160 44">
+                  <path pathLength="1" d="M2 38C20 36 26 24 44 26s24 8 40 0 22-14 38-14 22-4 36-10" />
+                </svg></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="nota-demo larg">Pessoas e valores desta página são fictícios.</p>
+    </section>
+
+    <!-- 4. O PROBLEMA ==================================================== -->
+    <section class="problema" id="problema" aria-labelledby="t-problema">
+      <div class="problema-cena" id="problema-cena">
+        <h2 class="problema-titulo" id="t-problema">Você se especializou em cuidar de pessoas. Não em administrar burocracias.</h2>
+        <ul class="peso">
+          <li class="p1">
+            <div class="v v-conversa" aria-hidden="true"><span>Oi, tem horário hoje?</span><span>Consegue me encaixar?</span><b>7</b></div>
+            <p>Interromper atendimentos para responder mensagens.</p>
+          </li>
+          <li class="p2">
+            <div class="v v-agenda" aria-hidden="true"><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="d"></i><i></i><i></i><i class="x"></i></div>
+            <p>Perder tempo organizando horários e agendamentos.</p>
+          </li>
+          <li class="p3">
+            <div class="v v-janelas" aria-hidden="true"><i></i><i></i><i><svg class="ico">
+                  <use href="#i-nota" />
+                </svg></i></div>
+            <p>Acessar diferentes sistemas para emitir notas fiscais.</p>
+          </li>
+          <li class="p4">
+            <div class="v v-confere" aria-hidden="true"><span>Pix 250,00 <b>?</b></span><span>Pix 180,00 <b>?</b></span><span>Cartão 320,00 <b>?</b></span></div>
+            <p>Conferir manualmente pagamentos e movimentações bancárias.</p>
+          </li>
+          <li class="p5">
+            <div class="v v-saldo" aria-hidden="true">R$ <s></s></div>
+            <p>Não saber exatamente quanto está recebendo ou gastando.</p>
+          </li>
+          <li class="p6">
+            <div class="v v-relogio" aria-hidden="true"><svg viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="26" />
+                <path class="ponteiro" d="M30 30V13" />
+                <path d="M30 30l-9 9" />
+              </svg><span>21:40</span></div>
+            <p>Organizar a parte administrativa depois de um dia inteiro de trabalho.</p>
+          </li>
+        </ul>
+        <div class="solucao">
+          <span class="solucao-aneis" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="solucao-simbolo" viewBox="76 74 1000 658" aria-hidden="true">
+            <g fill="none" stroke="#9b80ef" stroke-width="95" stroke-linecap="round">
+              <path class="sol-traco" pathLength="1" d="M177 628V342A182 182 0 0 1 481 207L803 499" />
+              <path class="sol-traco" pathLength="1" d="M979 171V505A177 177 0 0 1 684 636L377 351" />
+            </g>
+            <g fill="#9b80ef">
+              <circle class="sol-ponto" cx="180" cy="628" r="104" />
+              <circle class="sol-ponto" cx="979" cy="171" r="97" />
+            </g>
+          </svg>
+          <p class="solucao-texto">A NOUWE reúne tudo isso em um só lugar e faz a operação andar por você.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. A SECRETÁRIA: PLATAFORMA CONECTADA ============================ -->
+    <section class="faixa plataforma" id="plataforma" aria-labelledby="t-plataforma">
+      <div class="larg cabeca-dupla">
+        <h2 id="t-plataforma">Enquanto você atende, a NOUWE mantém tudo funcionando.</h2>
+        <p class="intro">A plataforma liga as áreas da sua operação e usa agentes de inteligência artificial para ajudar a executar as tarefas. O que acontece em uma ponta já aparece na outra.</p>
+      </div>
+      <div class="hub larg" id="hub">
+        <svg class="hub-linhas" id="hub-linhas" aria-hidden="true"></svg>
+        <figure class="nucleo" id="nucleo">
+          <img class="so-claro" src="assets/atendimento-dia.webp" width="1040" height="1480" loading="lazy" alt="Fisioterapeuta atendendo um paciente em uma clínica iluminada pelo sol">
+          <img class="so-escuro" src="assets/atendimento-noite.webp" width="1040" height="1480" loading="lazy" alt="Fisioterapeuta atendendo um paciente em uma clínica à noite">
+          <figcaption class="nucleo-estado"><i></i>Você, em atendimento</figcaption>
+          <div class="nucleo-aviso" id="nucleo-aviso" aria-hidden="true"><i class="aviso-ic"><svg class="ico">
+                <use href="#i-agenda" />
+              </svg></i><span><b>Retorno marcado</b><em>Lara Nogueira, 04/01 às 09:00</em></span></div>
+        </figure>
+        <div class="hub-cartoes" id="hub-cartoes">
+          <div class="hub-lado">
+            <article class="modulo ilumina" data-modulo="agenda">
+              <div class="m m-agenda" aria-hidden="true"><span><i>09:00</i><u style="width:62%"></u></span><span><i>10:00</i><u style="width:44%"></u></span><span class="novo"><i>11:00</i><u style="width:74%"></u></span></div>
+              <h3><svg class="ico">
+                  <use href="#i-agenda" />
+                </svg>Agenda inteligente</h3>
+              <p>Atendimentos, horários, compromissos e informações dos pacientes organizados no mesmo dia.</p>
+            </article>
+            <article class="modulo ilumina" data-modulo="conversa">
+              <div class="m m-conversa" aria-hidden="true"><span class="pontos"><u></u><u></u><u></u></span><span class="balao">Olá, Beatriz! Posso confirmar seu horário amanhã, às 15:00?</span></div>
+              <h3><svg class="ico">
+                  <use href="#i-conversa" />
+                </svg>Comunicação automatizada</h3>
+              <p>Apoio na conversa com os pacientes, com lembretes já escritos e ligados ao atendimento.</p>
+            </article>
+            <article class="modulo ilumina" data-modulo="nota">
+              <div class="m m-nota" aria-hidden="true"><span class="folha"><u></u><u></u><u></u></span><span class="carimbo"><svg class="ico">
+                    <use href="#i-certo" />
+                  </svg>Autorizada</span></div>
+              <h3><svg class="ico">
+                  <use href="#i-nota" />
+                </svg>Emissão de notas fiscais</h3>
+              <p>Emita e organize suas notas de serviço direto do celular.</p>
+            </article>
+          </div>
+          <div class="hub-lado">
+            <article class="modulo ilumina" data-modulo="banco">
+              <div class="m m-banco" aria-hidden="true"><span>Extrato<u></u><u></u></span><svg viewBox="0 0 80 60">
+                  <path pathLength="1" d="M0 26h22l36 18h22" />
+                  <path pathLength="1" d="M0 44h22l36-18h22" />
+                </svg><span>Agenda<u></u><u></u></span></div>
+              <h3><svg class="ico">
+                  <use href="#i-banco" />
+                </svg>Integração bancária</h3>
+              <p>Conexão com o seu banco para ajudar a identificar e organizar cada movimentação.</p>
+            </article>
+            <article class="modulo ilumina" data-modulo="financeiro">
+              <div class="m m-fin" aria-hidden="true"><i style="--h:46%"></i><i class="b" style="--h:30%"></i><i style="--h:62%"></i><i class="b" style="--h:38%"></i><i style="--h:80%"></i><i class="b" style="--h:34%"></i><i style="--h:96%"></i><i class="b" style="--h:42%"></i></div>
+              <h3><svg class="ico">
+                  <use href="#i-dinheiro" />
+                </svg>Gestão financeira</h3>
+              <p>Receitas, despesas, contas a receber, contas a pagar e o resultado do período.</p>
+            </article>
+            <article class="modulo ilumina" data-modulo="ia">
+              <div class="m m-ia" aria-hidden="true"><svg viewBox="76 74 1000 658">
+                  <g fill="none" stroke-width="95" stroke-linecap="round">
+                    <path class="base" d="M177 628V342A182 182 0 0 1 481 207L803 499M377 351 684 636A177 177 0 0 0 979 505V171" />
+                    <path class="vivo" pathLength="1" d="M177 628V342A182 182 0 0 1 481 207L803 499" />
+                    <path class="vivo" pathLength="1" d="M377 351 684 636A177 177 0 0 0 979 505V171" />
+                  </g>
+                  <circle cx="180" cy="628" r="104" />
+                  <circle cx="979" cy="171" r="97" />
+                </svg></div>
+              <h3><svg class="ico-simb">
+                  <use href="#simbolo" />
+                </svg>Inteligência artificial</h3>
+              <p>Agentes que auxiliam na execução e ligam uma etapa à outra, para você intervir menos.</p>
+            </article>
+          </div>
+        </div>
+        <p class="hub-nota">Foto ilustrativa criada com inteligência artificial.</p>
+      </div>
+    </section>
+
+    <!-- 6. NO SEU BOLSO ================================================== -->
+    <section class="bolso" id="funcionalidades" aria-labelledby="t-bolso">
+      <div class="larg bolso-cabeca">
+        <h2 id="t-bolso">Sua gestão inteira. No seu bolso.</h2>
+        <p class="intro">Não importa onde você esteja. Tenha acesso à sua agenda, pacientes, notas fiscais e informações financeiras diretamente pelo celular.</p>
+      </div>
+      <div class="bolso-trilho" id="bolso-trilho">
+        <div class="bolso-palco">
+          <div class="larg bolso-grade">
+            <div class="bolso-textos">
+              <article data-passo="0">
+                <h3>Os atendimentos do dia, na ordem</h3>
+                <p>Quem vem, a que horas, o que já foi recebido e o que falta confirmar.</p>
+              </article>
+              <article data-passo="1">
+                <h3>Cada cliente com a sua história</h3>
+                <p>Abra a ficha e veja o próximo horário, a última visita e o que está em aberto.</p>
+              </article>
+              <article data-passo="2">
+                <h3>O que você tem a receber</h3>
+                <p>Valores, vencimentos e atrasos em uma lista só, já ligados ao atendimento.</p>
+              </article>
+              <article data-passo="3">
+                <h3>O que você tem a pagar</h3>
+                <p>Aluguel, contas e fornecedores com data, para nada vencer sem você saber.</p>
+              </article>
+              <article data-passo="4" class="forte">
+                <h3>A nota fiscal sai do celular</h3>
+                <p>Confira os dados, toque em emitir e pronto. Não precisa abrir o computador nem outro sistema.</p>
+              </article>
+              <article data-passo="5">
+                <h3>O saldo dos próximos dias</h3>
+                <p>A previsão junta o que vai entrar e o que vai sair e mostra onde a conta chega.</p>
+              </article>
+              <article data-passo="6">
+                <h3>Os indicadores do seu negócio</h3>
+                <p>Resultado, valor médio por atendimento e evolução mês a mês.</p>
+              </article>
+            </div>
+            <div class="bolso-fone"><i class="halo" aria-hidden="true"></i>
+              <div class="pecas" aria-hidden="true">
+                <div class="peca d"><i class="aviso-ic"><svg class="ico">
+                      <use href="#i-agenda" />
+                    </svg></i><span><b>Helena Prado confirmou</b>Hoje, às 16:30</span></div>
+                <div class="peca e"><i class="aviso-ic">LN</i><span><b>Lara Nogueira</b>Última visita hoje, 14:00</span></div>
+                <div class="peca d"><i class="aviso-ic v"><svg class="ico">
+                      <use href="#i-receber" />
+                    </svg></i><span><b class="pos">+ R$ 250,00</b>Lara Nogueira, vence hoje</span></div>
+                <div class="peca e"><i class="aviso-ic r"><svg class="ico">
+                      <use href="#i-pagar" />
+                    </svg></i><span><b>Aluguel em 02/01</b>- R$ 2.400,00</span></div>
+                <div class="peca d"><i class="aviso-ic v"><svg class="ico">
+                      <use href="#i-certo" />
+                    </svg></i><span><b>NFS-e autorizada</b>Enviada para a paciente</span></div>
+                <div class="peca e"><i class="aviso-ic"><svg class="ico">
+                      <use href="#i-previsao" />
+                    </svg></i><span><b>R$ 17.790,00</b>Saldo previsto em 10/01</span></div>
+                <div class="peca d"><i class="aviso-ic v"><svg class="ico">
+                      <use href="#i-analytics" />
+                    </svg></i><span><b>28% fica com você</b>Resultado de dezembro</span></div>
+              </div>
+              <div class="fone" id="fone-bolso"><i class="contorno" id="contorno" aria-hidden="true"></i>
+                <div class="fone-tela" aria-hidden="true">
+                  <div class="app-topo"><b>Clínica Demonstração</b><span class="app-sino"><svg class="ico">
+                        <use href="#i-sino" />
+                      </svg></span><svg class="ico">
+                      <use href="#i-conta" />
+                    </svg></div>
+                  <div class="app-telas">
+                    <div class="app-corpo" data-tela="0">
+                      <p class="app-oi">Atendimentos</p>
+                      <p class="app-sub">Hoje, quarta-feira</p>
+                      <div class="app-prox"><b class="app-hora">16:30</b><span><small>Próximo, confirmado</small><strong>Helena Prado</strong></span></div>
+                      <div class="app-cartao app-lista">
+                        <div><b>08:30</b><span>Beatriz Antunes<small>Sessão</small></span><em class="selo v">Recebido</em></div>
+                        <div><b>10:00</b><span>Caio Figueira<small>Avaliação</small></span><em class="selo v">Recebido</em></div>
+                        <div><b>14:00</b><span>Lara Nogueira<small>Sessão</small></span><em class="selo r">A receber</em></div>
+                        <div><b>16:30</b><span>Helena Prado<small>Retorno</small></span><em class="selo l">Confirmado</em></div>
+                        <div><b>18:00</b><span>Rafael Monteiro<small>Avaliação</small></span><em class="selo">A confirmar</em></div>
+                      </div>
+                    </div>
+                    <div class="app-corpo" data-tela="1">
+                      <p class="app-oi">Pacientes</p>
+                      <p class="app-busca"><svg class="ico">
+                          <use href="#i-busca" />
+                        </svg>Buscar por nome</p>
+                      <div class="app-cartao app-lista pes">
+                        <div><i>BA</i><span>Beatriz Antunes<small>Próximo em 30/12, 15:00</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                        <div><i>CF</i><span>Caio Figueira<small>Última visita hoje</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                        <div><i>DM</i><span>Davi Moura<small>Próximo em 04/01, 09:00</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                        <div><i>HP</i><span>Helena Prado<small>Hoje, 16:30</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                        <div><i>LN</i><span>Lara Nogueira<small>Falta receber R$ 250,00</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                        <div><i>RM</i><span>Rafael Monteiro<small>Hoje, 18:00</small></span><svg class="ico">
+                            <use href="#i-seta" />
+                          </svg></div>
+                      </div>
+                    </div>
+                    <div class="app-corpo" data-tela="2">
+                      <p class="app-oi">Contas a receber</p>
+                      <div class="app-cartao app-total"><small>Em aberto</small><strong>R$ 1.230,00</strong><small>4 contas</small></div>
+                      <div class="app-cartao app-lista val">
+                        <div><span>Rafael Monteiro<small class="neg">Venceu em 28/12</small></span><b class="pos">+ R$ 180,00</b></div>
+                        <div><span>Lara Nogueira<small>Vence hoje</small></span><b class="pos">+ R$ 250,00</b></div>
+                        <div><span>Helena Prado<small>Vence hoje</small></span><b class="pos">+ R$ 320,00</b></div>
+                        <div><span>Davi Moura<small>Vence em 04/01</small></span><b class="pos">+ R$ 480,00</b></div>
+                      </div>
+                    </div>
+                    <div class="app-corpo" data-tela="3">
+                      <p class="app-oi">Contas a pagar</p>
+                      <div class="app-cartao app-total"><small>Em aberto</small><strong>R$ 3.940,00</strong><small>4 contas</small></div>
+                      <div class="app-cartao app-lista val">
+                        <div><span>Energia<small class="neg">Venceu em 27/12</small></span><b>- R$ 310,00</b></div>
+                        <div><span>Aluguel<small>Vence em 02/01</small></span><b>- R$ 2.400,00</b></div>
+                        <div><span>Material de consumo<small>Vence em 08/01</small></span><b>- R$ 780,00</b></div>
+                        <div><span>Contabilidade<small>Vence em 10/01</small></span><b>- R$ 450,00</b></div>
+                      </div>
+                    </div>
+                    <div class="app-corpo tela-nota" data-tela="4">
+                      <p class="app-oi">Emitir nota</p>
+                      <div class="app-cartao app-form"><small>Tomador</small><b>Lara Nogueira</b><small>Serviço</small><b>Sessão, 30/12</b><small>Valor</small><b>R$ 250,00</b></div>
+                      <div class="nota-etapas">
+                        <div><i></i>Dados conferidos</div>
+                        <div><i></i>Nota enviada</div>
+                        <div><i></i>NFS-e autorizada</div>
+                      </div>
+                      <div class="nota-botao"><span>Emitir nota</span></div>
+                    </div>
+                    <div class="app-corpo" data-tela="5">
+                      <p class="app-oi">Previsão</p>
+                      <div class="app-cartao app-total"><small>Saldo previsto em 10/01</small><strong>R$ 17.790,00</strong><small>Hoje: R$ 20.500,00</small></div>
+                      <div class="app-cartao app-prev"><svg viewBox="0 0 240 120">
+                          <path class="g" d="M0 30H240M0 65H240M0 100H240" />
+                          <path class="area" d="M4 34 44 24 84 20 104 72 150 62 190 84 236 92V112H4z" />
+                          <path class="tr" pathLength="1" d="M4 34 44 24 84 20 104 72 150 62 190 84 236 92" />
+                          <circle cx="236" cy="92" r="5" />
+                        </svg>
+                        <p><span>30/12</span><span>10/01</span></p>
+                      </div>
+                      <div class="app-cartao app-lista val">
+                        <div><span>Vai entrar</span><b class="pos">+ R$ 1.230,00</b></div>
+                        <div><span>Vai sair</span><b class="neg">- R$ 3.940,00</b></div>
+                      </div>
+                    </div>
+                    <div class="app-corpo" data-tela="6">
+                      <p class="app-oi">Analytics</p>
+                      <div class="app-duplo">
+                        <div class="app-cartao app-total"><small>Resultado</small><strong class="pos">R$ 3.600</strong></div>
+                        <div class="app-cartao app-total"><small>Valor médio</small><strong>R$ 200</strong></div>
+                      </div>
+                      <div class="app-cartao app-meses">
+                        <p>Resultado por mês</p>
+                        <div><span style="--h:46%"><i></i>Jul</span><span style="--h:58%"><i></i>Ago</span><span style="--h:40%"><i></i>Set</span><span class="neg" style="--h:39%"><i></i>Out</span><span style="--h:72%"><i></i>Nov</span><span style="--h:100%"><i></i>Dez</span></div>
+                      </div>
+                      <div class="app-cartao app-lista val">
+                        <div><span>Atendimentos pagos</span><b>64</b></div>
+                        <div><span>Fica como resultado</span><b>28%</b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="app-barra"><span><svg class="ico">
+                        <use href="#i-inicio" />
+                      </svg>Início</span><span data-aba="0,1"><svg class="ico">
+                        <use href="#i-agenda" />
+                      </svg>Agenda</span><i><svg class="ico">
+                        <use href="#i-mais" />
+                      </svg></i><span data-aba="2,3,4,5,6"><svg class="ico">
+                        <use href="#i-dinheiro" />
+                      </svg>Financeiro</span><span><svg class="ico">
+                        <use href="#i-menu" />
+                      </svg>Menu</span></div>
+                </div>
+              </div>
+            </div>
+            <ol class="bolso-indice" id="bolso-indice" aria-label="Telas do aplicativo">
+              <li><button type="button">Atendimentos do dia</button></li>
+              <li><button type="button">Clientes</button></li>
+              <li><button type="button">Recebimentos</button></li>
+              <li><button type="button">Pagamentos</button></li>
+              <li><button type="button">Emissão de notas</button></li>
+              <li><button type="button">Previsões</button></li>
+              <li><button type="button">Indicadores</button></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINANCEIRO ==================================================== -->
+    <section class="faixa financeiro" id="financeiro" aria-labelledby="t-fin">
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-fin">Você sabe quanto ganha. Sabe quanto gasta. E sabe onde está chegando.</h2>
+          <p class="intro">A NOUWE organiza suas informações financeiras e transforma movimentações em informações gerenciais claras para você tomar decisões com mais segurança.</p>
+        </div>
+        <div class="painel" id="painel">
+          <div class="painel-topo">
+            <div>
+              <h3>Financeiro</h3>
+              <p id="p-posicao">Posição no fim de dezembro</p>
+            </div>
+            <div class="meses" id="meses" role="group" aria-label="Mês da demonstração"><i class="meses-foco"></i><button type="button" data-mes="0" aria-pressed="false">Outubro</button><button type="button" data-mes="1" aria-pressed="false">Novembro</button><button type="button" data-mes="2" aria-pressed="true">Dezembro</button></div>
+            <span class="demo">Valores fictícios</span>
+          </div>
+          <div class="tres">
+            <div class="tres-item"><span>Quanto você ganhou</span><strong class="pos" data-n="rec">R$ 12.800,00</strong><i class="barra-fin"><u class="b-rec" id="b-rec" style="width:100%"></u></i></div>
+            <div class="tres-item"><span>Quanto você gastou</span><strong data-n="desp">R$ 9.200,00</strong><i class="barra-fin"><u class="b-desp" id="b-desp" style="width:72%"></u></i></div>
+            <div class="tres-item destino"><span>Onde você está chegando</span><strong data-n="prev">R$ 17.790,00</strong><small>Saldo previsto, contando tudo o que está em aberto</small></div>
+          </div>
+          <p class="fin-frase"><b id="b-frase" aria-live="polite">Em dezembro, entrou mais do que saiu.</b> <span id="b-rotulo">Resultado positivo</span> <strong class="pos" data-n="res" data-sinal>+ R$ 3.600,00</strong></p>
+          <div class="painel-grade">
+            <div class="q fluxo">
+              <div class="q-cab">
+                <h4>Fluxo de caixa por semana</h4><span class="legenda"><span><i class="b-rec"></i>Entradas</span><span><i class="b-desp"></i>Saídas</span><span><i class="l-saldo"></i>Saldo</span></span>
+              </div>
+              <div class="fluxo-graf" id="fluxo"><svg class="fluxo-saldo" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="linha-saldo" />
+                </svg></div>
+            </div>
+            <div class="q indic">
+              <h4>De cada R$ 100 recebidos</h4>
+              <div class="rosca" id="rosca"><svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" />
+                  <circle class="rosca-v" id="rosca-v" pathLength="100" cx="60" cy="60" r="50" />
+                </svg>
+                <p><strong data-n="margem">R$ 28</strong><span>ficam com você</span></p>
+              </div>
+              <dl>
+                <div>
+                  <dt>Valor médio por atendimento</dt>
+                  <dd data-n="ticket">R$ 200,00</dd>
+                </div>
+                <div>
+                  <dt>Atendimentos pagos</dt>
+                  <dd data-n="atend">64</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="q conta">
+              <div class="q-cab">
+                <h4>Contas a receber</h4><strong data-n="ar">R$ 1.230,00</strong>
+              </div><i class="fatias" data-fatias="ar"><u></u><u></u><u></u></i>
+              <dl>
+                <div>
+                  <dt>Atrasadas</dt>
+                  <dd class="neg" data-n="ar0">R$ 180,00</dd>
+                </div>
+                <div>
+                  <dt>Próximos 7 dias</dt>
+                  <dd data-n="ar1">R$ 1.050,00</dd>
+                </div>
+                <div>
+                  <dt>Depois</dt>
+                  <dd data-n="ar2">R$ 0,00</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="q conta">
+              <div class="q-cab">
+                <h4>Contas a pagar</h4><strong data-n="ap">R$ 3.940,00</strong>
+              </div><i class="fatias" data-fatias="ap"><u></u><u></u><u></u></i>
+              <dl>
+                <div>
+                  <dt>Atrasadas</dt>
+                  <dd class="neg" data-n="ap0">R$ 310,00</dd>
+                </div>
+                <div>
+                  <dt>Próximos 7 dias</dt>
+                  <dd data-n="ap1">R$ 2.400,00</dd>
+                </div>
+                <div>
+                  <dt>Depois</dt>
+                  <dd data-n="ap2">R$ 1.230,00</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7B. NO COMPUTADOR: celular e computador mostram o mesmo dia ======= -->
+    <section class="faixa duas" id="mesa" aria-labelledby="t-mesa">
+      <div class="larg duas-grade">
+        <div class="duas-texto">
+          <h2 id="t-mesa">No computador, a mesma clareza</h2>
+          <p class="intro">Saldo, próximos vencimentos e o que precisa de atenção aparecem juntos, na tela grande do consultório.</p>
+          <p class="duas-dica">Toque em um atendimento no celular e veja o computador mudar junto. Dados fictícios.</p>
+        </div>
+        <div class="duas-palco" id="duas">
+          <div class="monitor-todo" aria-hidden="true">
+            <div class="monitor">
+              <div class="monitor-tela">
+                <div class="desk">
+                  <div class="desk-lado"><svg class="ico-simb">
+                      <use href="#simbolo" />
+                    </svg><span class="on"><svg class="ico">
+                        <use href="#i-inicio" />
+                      </svg>Início</span><span><svg class="ico">
+                        <use href="#i-agenda" />
+                      </svg>Agenda</span><span><svg class="ico">
+                        <use href="#i-pessoas" />
+                      </svg>Pacientes</span><span><svg class="ico">
+                        <use href="#i-dinheiro" />
+                      </svg>Financeiro</span><span><svg class="ico">
+                        <use href="#i-nota" />
+                      </svg>Notas</span><span><svg class="ico">
+                        <use href="#i-analytics" />
+                      </svg>Analytics</span></div>
+                  <div class="desk-corpo">
+                    <p class="desk-oi">Boa tarde, Marina</p>
+                    <div class="desk-nums">
+                      <div id="duas-saldo"><small>Saldo das contas</small><b data-d="saldo">R$ 20.500,00</b></div>
+                      <div><small>Recebido hoje</small><b class="pos" data-d="hoje">R$ 400,00</b></div>
+                      <div><small>A receber hoje</small><b data-d="falta">R$ 650,00</b></div>
+                    </div>
+                    <div class="desk-duplo">
+                      <div class="desk-graf"><small>Recebido ao longo do dia</small>
+                        <div><svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                            <path class="area" id="dia-area" />
+                            <path class="tr" id="dia-linha" />
+                          </svg><i id="dia-ponto"></i></div>
+                        <p><span>08:30</span><span>10:00</span><span>14:00</span><span>16:30</span><span>18:00</span></p>
+                      </div>
+                      <div class="desk-dia"><small>Atendimentos de hoje</small>
+                        <p><b>08:30</b><span>Beatriz Antunes</span><em class="selo v">Recebido</em></p>
+                        <p><b>10:00</b><span>Caio Figueira</span><em class="selo v">Recebido</em></p>
+                        <p data-pc="0"><b>14:00</b><span>Lara Nogueira</span><em class="selo r">A receber</em></p>
+                        <p data-pc="1"><b>16:30</b><span>Helena Prado</span><em class="selo r">A receber</em></p>
+                        <p data-pc="2"><b>18:00</b><span>Rafael Monteiro</span><em class="selo r">A receber</em></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><i class="monitor-pe"></i>
+          </div>
+          <div class="fone">
+            <div class="fone-tela">
+              <div class="app-topo"><b>Clínica Demonstração</b><svg class="ico" aria-hidden="true">
+                  <use href="#i-conta" />
+                </svg></div>
+              <div class="duas-app">
+                <div class="duas-cel-saldo"><small>Saldo das contas</small><strong data-d="saldo">R$ 20.500,00</strong></div>
+                <p>Hoje</p><button type="button" data-rec="0" aria-pressed="false" aria-label="Marcar Lara Nogueira, 14:00, R$ 250,00, como recebido"><span><b>Lara Nogueira</b><small>14:00, R$ 250,00</small></span><i><svg class="ico">
+                      <use href="#i-certo" />
+                    </svg></i></button><button type="button" data-rec="1" aria-pressed="false" aria-label="Marcar Helena Prado, 16:30, R$ 200,00, como recebido"><span><b>Helena Prado</b><small>16:30, R$ 200,00</small></span><i><svg class="ico">
+                      <use href="#i-certo" />
+                    </svg></i></button><button type="button" data-rec="2" aria-pressed="false" aria-label="Marcar Rafael Monteiro, 18:00, R$ 200,00, como recebido"><span><b>Rafael Monteiro</b><small>18:00, R$ 200,00</small></span><i><svg class="ico">
+                      <use href="#i-certo" />
+                    </svg></i></button>
+              </div>
+            </div>
+          </div>
+          <span class="duas-voo" id="duas-voo" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTELIGÊNCIA ARTIFICIAL ======================================= -->
+    <section class="faixa ia" id="inteligencia" aria-labelledby="t-ia">
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-ia">Não é só inteligência artificial. É inteligência que coloca as coisas em movimento.</h2>
+          <p class="intro">Agentes inteligentes acompanham a operação nos bastidores. Eles conectam informações que antes ficavam separadas e ajudam a tocar as tarefas, etapa por etapa.</p>
+        </div>
+        <div class="console" id="console">
+          <div class="console-topo"><svg class="console-simb" viewBox="76 74 1000 658" aria-hidden="true">
+              <use href="#simbolo" x="76" y="74" width="1000" height="658" />
+            </svg><b>NOUWE AI</b><span class="console-estado" id="console-estado">Tudo em dia</span></div>
+          <ol class="tarefas" id="tarefas">
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-agenda" />
+                </svg>Agenda</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Atendimento organizado</b>
+                <p>Horário marcado e ficha do paciente ligada à agenda.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-dinheiro" />
+                </svg>Financeiro</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Informações financeiras atualizadas</b>
+                <p>O valor do atendimento entrou em contas a receber.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-banco" />
+                </svg>Banco</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Movimentação bancária identificada</b>
+                <p>Pix de R$ 250,00 relacionado ao atendimento das 14:00.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-alerta" />
+                </svg>Pendências</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Pendências sinalizadas</b>
+                <p>1 conta a receber em atraso, separada para você ver.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-analytics" />
+                </svg>Resultados</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Resumo gerencial preparado</b>
+                <p>Receitas, despesas e resultado do período reunidos.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="console-pe"><span>Simulação ilustrativa</span><button type="button" id="repetir"><svg class="ico">
+                <use href="#i-repetir" />
+              </svg>Ver de novo</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PARA QUEM ===================================================== -->
+    <section class="faixa quem" id="para-quem" aria-labelledby="t-quem">
+      <div class="larg">
+        <h2 id="t-quem">A gestão inteligente para quem faz a diferença na vida das pessoas.</h2>
+      </div>
+      <div class="leque larg" id="leque">
+        <div class="leque-linha">
+          <button type="button" class="leque-item aberto" aria-expanded="true"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M100 62C86 50 72 44 58 46 38 49 28 68 32 94c3 20 12 30 15 56 2 18 20 20 23 2l5-30c3-16 47-16 50 0l5 30c3 18 21 16 23-2 3-26 12-36 15-56 4-26-6-45-26-48-14-2-28 4-42 16z" />
+              <circle cx="142" cy="46" r="11" />
+            </svg><span class="leque-nome">Dentistas</span><span class="leque-texto">Consultas, retornos e procedimentos com o recebimento e a nota no mesmo fluxo.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M72 174v-28c-24-12-38-36-34-62 5-32 32-50 62-48 32 2 54 26 54 56l14 26c2 4 0 8-5 8h-9v20c0 10-7 16-16 16h-16v12" />
+              <path pathLength="1" d="M72 94c0-16 12-28 28-28s26 10 26 24-11 22-22 22-16-7-16-15" />
+              <circle cx="88" cy="97" r="9" />
+            </svg><span class="leque-nome">Psicólogos</span><span class="leque-texto">Sessões que se repetem toda semana, mensalidades e recibos sob controle.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M38 78c34 18 88 18 124-14" />
+              <path pathLength="1" d="M100 84c-4 22 4 30 2 46l-38 44" />
+              <path pathLength="1" d="M102 130c18 6 30 20 36 44" />
+              <circle cx="100" cy="44" r="16" />
+            </svg><span class="leque-nome">Fisioterapeutas</span><span class="leque-texto">Pacotes de sessões, evolução da agenda e o que falta receber de cada paciente.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M92 74c-24 0-36 22-28 46 5 16 0 24 0 38 0 15 9 24 21 24s21-9 21-25c0-18 14-28 18-48 4-20-12-35-32-35z" />
+              <circle cx="66" cy="44" r="13" />
+              <circle cx="94" cy="37" r="9" />
+              <circle cx="116" cy="43" r="8" />
+              <circle cx="134" cy="55" r="7" />
+              <circle cx="147" cy="71" r="6" />
+            </svg><span class="leque-nome">Podólogos</span><span class="leque-texto">Atendimentos e retornos em dia, com o valor de cada sessão já no financeiro.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M66 74c-4 30 6 56 30 74l78-66" />
+              <path pathLength="1" d="M66 78l58 14" />
+              <path pathLength="1" d="M32 172h136" />
+              <circle cx="66" cy="40" r="16" />
+            </svg><span class="leque-nome">Pilates</span><span class="leque-texto">Turmas, aulas individuais e mensalidades na mesma agenda, sem planilha paralela.</span></button>
+        </div>
+        <div class="leque-linha">
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M100 62c26 26 30 62 0 102-30-40-26-76 0-102z" />
+              <path pathLength="1" d="M62 90c-10 34 4 62 38 74 34-12 48-40 38-74" />
+              <path pathLength="1" d="M34 118c2 32 28 48 66 46 38 2 64-14 66-46" />
+              <circle cx="100" cy="36" r="10" />
+            </svg><span class="leque-nome">Esteticistas</span><span class="leque-texto">Procedimentos, pacotes e retornos organizados, com o recebimento de cada cliente.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M78 131l56-97" />
+              <path pathLength="1" d="M122 131L66 34" />
+              <path pathLength="1" d="M86 148a21 21 0 1 1-42 0 21 21 0 0 1 42 0z" />
+              <path pathLength="1" d="M156 148a21 21 0 1 1-42 0 21 21 0 0 1 42 0z" />
+              <circle cx="100" cy="93" r="9" />
+            </svg><span class="leque-nome">Barbeiros e cabeleireiras</span><span class="leque-texto">Horários do dia, clientes que voltam sempre e o caixa fechado sem fazer conta.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M100 164C60 136 34 112 34 82c0-22 16-38 36-38 14 0 24 8 30 20 6-12 16-20 30-20 20 0 36 16 36 38 0 30-26 54-66 82z" />
+              <path pathLength="1" d="M56 100h22l12-20 20 40 12-20h14" />
+              <circle cx="146" cy="100" r="9" />
+            </svg><span class="leque-nome">Profissionais autônomos da saúde</span><span class="leque-texto">Para quem atende, agenda, cobra e emite nota sem ter uma equipe por trás.</span></button>
+          <button type="button" class="leque-item" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <path pathLength="1" d="M24 168h152M42 168V88l58-46 58 46v80" />
+              <path pathLength="1" d="M82 168v-30c0-7 4-11 11-11h14c7 0 11 4 11 11v30" />
+              <path pathLength="1" d="M100 74v28M86 88h28" />
+              <circle cx="100" cy="42" r="9" />
+            </svg><span class="leque-nome">Consultórios e pequenos estabelecimentos</span><span class="leque-texto">Mais de um profissional na mesma agenda, com um só financeiro.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. UMA NOVA FORMA DE TRABALHAR ================================== -->
+    <section class="faixa rotina" aria-labelledby="t-rotina">
+      <div class="larg">
+        <h2 id="t-rotina">Uma nova forma de trabalhar</h2>
+        <div class="rotina-grade" id="rotina">
+          <div class="rotina-lado sem"><svg class="fios-cel" viewBox="0 0 56 300" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M28 0C4 40 52 70 14 120S48 190 20 240 28 290 28 300" />
+              <path class="luz" pathLength="1" d="M28 0C4 40 52 70 14 120S48 190 20 240 28 290 28 300" />
+              <path d="M10 0C50 36 2 84 44 130S6 200 38 246 28 290 28 300" />
+              <path class="luz" pathLength="1" d="M10 0C50 36 2 84 44 130S6 200 38 246 28 290 28 300" />
+              <path d="M46 0C10 50 40 90 8 140S52 210 16 252 28 290 28 300" />
+              <path class="luz" pathLength="1" d="M46 0C10 50 40 90 8 140S52 210 16 252 28 290 28 300" />
+              <path d="M20 0C54 60 10 100 50 150S10 220 42 256 28 290 28 300" />
+              <path class="luz" pathLength="1" d="M20 0C54 60 10 100 50 150S10 220 42 256 28 290 28 300" />
+              <path d="M38 0C0 44 56 110 22 160S34 226 12 262 28 290 28 300" />
+              <path class="luz" pathLength="1" d="M38 0C0 44 56 110 22 160S34 226 12 262 28 290 28 300" />
+            </svg>
+            <h3>Sem uma gestão integrada</h3>
+            <ul>
+              <li>Processos manuais</li>
+              <li>Informações espalhadas</li>
+              <li>Controles financeiros separados</li>
+              <li>Tempo perdido com tarefas administrativas</li>
+              <li>Dificuldade para acompanhar resultados</li>
+            </ul>
+          </div>
+          <div class="rotina-meio" aria-hidden="true"><svg viewBox="0 0 600 420" preserveAspectRatio="none" id="fios"></svg><span class="rotina-no"><svg>
+                <use href="#simbolo" />
+              </svg></span></div>
+          <div class="rotina-lado com">
+            <h3>Com a NOUWE</h3>
+            <ul>
+              <li>Processos centralizados</li>
+              <li>Informações organizadas</li>
+              <li>Automação de tarefas</li>
+              <li>Gestão financeira integrada</li>
+              <li>Mais clareza sobre o negócio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CHAMADA FINAL ================================================ -->
+    <section class="final" id="comecar" aria-labelledby="t-final">
+      <div class="larg final-dentro">
+        <h2 id="t-final">Menos tempo administrando. Mais tempo fazendo o que realmente importa.</h2>
+        <p class="intro">Deixe a tecnologia cuidar da operação para que você possa dedicar sua atenção ao que realmente importa: seus pacientes e o crescimento do seu negócio.</p>
+        <a class="botao grande" id="botao-final" href="#plataforma"><span>Quero conhecer a NOUWE</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. RODAPÉ ======================================================= -->
+  <footer class="rodape">
+    <div class="larg rodape-grade">
+      <div class="rodape-marca"><img class="so-escuro" src="assets/logo-nouwe.svg" width="326" height="58" alt="NOUWE, inteligência que executa." loading="lazy"><img class="so-claro" src="assets/logo-nouwe-claro.svg" width="326" height="58" alt="NOUWE, inteligência que executa." loading="lazy">
+        <p>Plataforma inteligente de gestão para profissionais da saúde: agenda, pacientes, notas fiscais e financeiro em um só lugar.</p>
+      </div>
+      <nav aria-label="Rodapé"><a href="#plataforma">Plataforma</a><a href="#funcionalidades">Funcionalidades</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a><a href="#para-quem">Para quem é</a></nav>
+      <!-- Preenchido pelo script.js somente com os canais informados em CONTATO -->
+      <ul class="rodape-contato" id="rodape-contato" hidden></ul>
+    </div>
+    <p class="larg rodape-direitos">© <span id="ano">2026</span> NOUWE. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="fundo.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
