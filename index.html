@@ -201,7 +201,7 @@
     <section class="hero" id="inicio">
       <div class="hero-dentro larg">
         <div class="hero-texto">
-          <h1><span class="linha"><span>Cuide de seus pacientes.</span></span> <span class="linha"><span>A NOUWE cuida de todo o resto.</span></span></h1>
+          <h1><span class="linha"><span>Cuide de seus pacientes,</span></span> <span class="linha"><span>A NOUWE cuida de todo o resto.</span></span></h1>
           <p class="intro">Agenda, pacientes, notas fiscais e financeiro trabalhando juntos. Deixe a inteligência artificial cuidar da operação enquanto você cuida das pessoas.</p>
           <div class="acoes"><a class="botao" href="#plataforma">Conheça a plataforma</a><a class="botao vazado" href="#funcionalidades">Veja como funciona</a></div>
         </div>
@@ -601,15 +601,23 @@
                 </div>
               </div>
             </div>
-            <ol class="bolso-indice" id="bolso-indice" aria-label="Telas do aplicativo">
-              <li><button type="button">Atendimentos do dia</button></li>
-              <li><button type="button">Clientes</button></li>
-              <li><button type="button">Recebimentos</button></li>
-              <li><button type="button">Pagamentos</button></li>
-              <li><button type="button">Emissão de notas</button></li>
-              <li><button type="button">Previsões</button></li>
-              <li><button type="button">Indicadores</button></li>
-            </ol>
+            <div class="bolso-nav">
+              <button type="button" class="bolso-seta ant" aria-label="Tela anterior"><svg class="ico" aria-hidden="true">
+                  <use href="#i-seta" />
+                </svg></button>
+              <ol class="bolso-indice" id="bolso-indice" aria-label="Telas do aplicativo">
+                <li><button type="button">Atendimentos do dia</button></li>
+                <li><button type="button">Clientes</button></li>
+                <li><button type="button">Recebimentos</button></li>
+                <li><button type="button">Pagamentos</button></li>
+                <li><button type="button">Emissão de notas</button></li>
+                <li><button type="button">Previsões</button></li>
+                <li><button type="button">Indicadores</button></li>
+              </ol>
+              <button type="button" class="bolso-seta prox" aria-label="Próxima tela"><svg class="ico" aria-hidden="true">
+                  <use href="#i-seta" />
+                </svg></button>
+            </div>
           </div>
         </div>
       </div>

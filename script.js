@@ -400,7 +400,7 @@ const CONTATO = {
   /* ---------- Plataforma: a foto no centro, um módulo trabalhando de cada vez ---------- */
   const hub = $('#hub'), hubSvg = $('#hub-linhas'), nucleo = $('#nucleo'), modulos = $$('.modulo');
   // no celular os cartões correm num trilho; as cópias dos dois primeiros, no fim, deixam a volta sempre para a frente
-  const trilho = $('#hub-cartoes'), noCelular = matchMedia('(max-width: 767px)'), [copia] = [0, 1].map(i => { const c = modulos[i].cloneNode(true); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true'); return trilho.appendChild(c); });
+  const trilho = $('#hub-cartoes'), noCelular = matchMedia('(max-width: 767px)'), copias = [0, 1].map(i => { const c = modulos[i].cloneNode(true); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true'); return trilho.appendChild(c); }), [copia] = copias;
   const lugar = i => (modulos[i] || copia).offsetLeft - modulos[0].offsetLeft;
   let deslize, dedo = false, tocou = false, parou;
   const desliza = i => {
@@ -440,20 +440,30 @@ const CONTATO = {
   };
   // o que aparece sobre a foto quando cada módulo age: ícone, título e detalhe
   const AVISOS = [['agenda', 'Retorno marcado', 'Lara Nogueira, 04/01 às 09:00'], ['conversa', 'Lembrete enviado', 'Beatriz, amanhã às 15:00'], ['nota', 'Nota fiscal emitida', 'NFS-e autorizada'], ['banco', 'Pix identificado', '+ R$ 250,00, ligado ao atendimento'], ['dinheiro', 'Financeiro atualizado', 'Resultado do mês: + R$ 3.600,00'], ['alerta', 'Pendência separada para você', '1 conta a receber em atraso']];
-  const aviso = $('#nucleo-aviso'); let moduloAtual = -1, relogio, emCena = false;
+  const aviso = $('#nucleo-aviso'); let moduloAtual = -1, relogio, avisoTl, emCena = false;
   const ativa = (i, espera = 3000) => {
     clearTimeout(relogio); relogio = setTimeout(() => { const n = moduloAtual + 1; if (noCelular.matches) desliza(n); ativa(n % 6); }, espera);
     if (i === moduloAtual) return;
     moduloAtual = i; const [ic, t, d] = AVISOS[i];
-    modulos.forEach((m, k) => m.classList.toggle('ativo', k === i));
+    modulos.forEach((m, k) => { m.classList.toggle('ativo', k === i); m.setAttribute('aria-pressed', k === i); });
     ligacoes.forEach((l, k) => gsap.to(l.viva, { strokeDashoffset: k === i ? 0 : 1, duration: .6, ease: 'power2.inOut', overwrite: true }));
     gsap.fromTo(ligacoes[i].sinal, { strokeDashoffset: .16 }, { strokeDashoffset: -1.02, duration: 1.1, ease: 'power1.inOut', overwrite: true });
-    copia.classList.toggle('ativo', !i);
-    (i ? [modulos[i]] : [modulos[0], copia]).forEach(m => { m.tl?.progress(1); m.tl = cenas[m.dataset.modulo](m); });
-    gsap.timeline().to(aviso, { y: 14, autoAlpha: 0, duration: .2, ease: 'power2.in' }).add(() => { $('use', aviso).setAttribute('href', '#i-' + ic); $('b', aviso).textContent = t; $('em', aviso).textContent = d; }).fromTo(aviso, { y: 26, scale: .94 }, { y: 0, scale: 1, autoAlpha: 1, duration: .55, ease: 'back.out(1.6)' });
+    copias.forEach((c, k) => c.classList.toggle('ativo', k === i));
+    (i < 2 ? [modulos[i], copias[i]] : [modulos[i]]).forEach(m => { m.tl?.progress(1); m.tl = cenas[m.dataset.modulo](m); });
+    avisoTl?.kill();
+    avisoTl = gsap.timeline().to(aviso, { y: 14, autoAlpha: 0, duration: .2, ease: 'power2.in' }).add(() => { $('use', aviso).setAttribute('href', '#i-' + ic); $('b', aviso).textContent = t; $('em', aviso).textContent = d; }).fromTo(aviso, { y: 26, scale: .94 }, { y: 0, scale: 1, autoAlpha: 1, duration: .55, ease: 'back.out(1.6)' });
   };
+  // ao clicar/tocar em um cartão, ele entra em foco (no celular também desliza para ele), atualiza o aviso na foto e segura o rodízio por mais tempo
+  const escolhe = (i, destino = i) => { clearTimeout(parou); tocou = false; ativa(i, 6000); if (noCelular.matches) desliza(destino); };
   // com o ponteiro sobre um cartão, o rodízio espera
-  modulos.forEach((m, i) => { m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { ativa(i); clearTimeout(relogio); } }); m.addEventListener('pointerleave', e => e.pointerType === 'mouse' && ativa(i)); });
+  modulos.forEach((m, i) => {
+    m.setAttribute('role', 'button'); m.setAttribute('tabindex', '0'); m.setAttribute('aria-pressed', 'false');
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { ativa(i); clearTimeout(relogio); } });
+    m.addEventListener('pointerleave', e => e.pointerType === 'mouse' && ativa(i));
+    m.addEventListener('click', e => { escolhe(i); if (e.detail > 0 && matchMedia('(hover: hover) and (pointer: fine)').matches && m.matches(':hover')) clearTimeout(relogio); });
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(i); } });
+  });
+  copias.forEach((c, i) => c.addEventListener('click', () => escolhe(i, i === 0 ? 6 : 1)));
   ScrollTrigger.create({ trigger: hub, start: () => noCelular.matches ? `top+=${trilho.offsetTop} 85%` : 'top 70%', end: 'bottom 20%', onToggle: s => { emCena = s.isActive; emCena ? ativa(Math.max(moduloAtual, 0)) : clearTimeout(relogio); } });
   gsap.set(ligacoes.map(l => l.no), { scale: 0, transformOrigin: '50% 50%' });
   mm.add('(min-width: 1181px)', () => {
@@ -463,37 +473,142 @@ const CONTATO = {
   gsap.fromTo('.nucleo img', { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: nucleo, start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* ---------- No seu bolso: o celular fica, as telas passam ---------- */
-  function marcaPasso(i) { $$('.bolso-indice button').forEach((b, k) => { b.classList.toggle('atual', k === i); b.classList.toggle('feito', k < i); k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); $$('#fone-bolso [data-aba]').forEach(s => s.classList.toggle('ativo', s.dataset.aba.split(',').includes(String(i)))); }
+  function marcaPasso(i) {
+    $$('.bolso-indice button').forEach((b, k) => { b.classList.toggle('atual', k === i); b.classList.toggle('feito', k < i); k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+    $$('#fone-bolso [data-aba]').forEach(s => s.classList.toggle('ativo', s.dataset.aba.split(',').includes(String(i))));
+    const ant = $('.bolso-seta.ant'), prox = $('.bolso-seta.prox');
+    if (ant) ant.disabled = i <= 0;
+    if (prox) prox.disabled = i >= 6;
+  }
   (() => {
-    const telas = $$('[data-tela]'), textos = $$('[data-passo]'), pecas = $$('.peca'), n = telas.length, etapas = $$('.nota-etapas div'), rotNota = $('.nota-botao span'), fone = $('#fone-bolso');
-    const PESO = [1, 1, 1, 1, 1.6, 1, 1], total = PESO.reduce((a, b) => a + b), inicio = PESO.map((_, i) => PESO.slice(0, i).reduce((a, b) => a + b, 0) / total); // a nota fiscal ganha mais tempo de rolagem
-    gsap.set(telas, { xPercent: i => i ? 100 : 0, visibility: 'visible' }); gsap.set(textos, { autoAlpha: i => i ? 0 : 1 }); gsap.set(fone, { transformPerspective: 1400 });
+    const trilhoBolso = $('#bolso-trilho'), telas = $$('[data-tela]'), textos = $$('[data-passo]'), pecas = $$('.peca'), n = telas.length, etapas = $$('.nota-etapas div'), rotNota = $('.nota-botao span'), fone = $('#fone-bolso');
+    const inicio = Array.from({ length: n }, (_, i) => i / n);
+    const passoCentro = i => (i + .5) / n;
+    const comMouse = matchMedia('(hover: hover) and (pointer: fine)');
+    const emCelular = matchMedia('(max-width: 767px)');
+    gsap.set(telas, { xPercent: i => i ? 100 : 0, autoAlpha: i => i ? 0 : 1 });
+    gsap.set(textos, { autoAlpha: i => i ? 0 : 1 });
+    gsap.set(pecas, { autoAlpha: 0 });
+    gsap.set(fone, { transformPerspective: 1400 });
     // o que cada tela faz ao chegar
     const cenaNota = gsap.timeline({ paused: true }).call(() => { rotNota.textContent = 'Emitir nota'; }).set(etapas, { opacity: .3 }).fromTo('.nota-botao', { scale: 1 }, { scale: .93, duration: .12, repeat: 1, yoyo: true }, .7)
       .to(etapas, { opacity: 1, duration: .3, stagger: .45 }, .95).fromTo(etapas.map(e => e.firstElementChild), { scale: .4 }, { scale: 1, duration: .4, stagger: .45, ease: 'back.out(3)' }, .95).call(() => { rotNota.textContent = 'Nota emitida'; }, null, 2.1);
-    const aoChegar = { 4: () => cenaNota.restart(), 5: () => gsap.fromTo('.app-prev .tr', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' }), 6: () => gsap.fromTo('.app-meses i', { scaleY: 0 }, { scaleY: 1, duration: .6, stagger: .06, ease: 'back.out(1.4)' }) };
+    const aoChegar = {
+      4: () => cenaNota.restart(),
+      5: () => gsap.fromTo('.app-prev .tr', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', overwrite: true }),
+      6: () => gsap.fromTo('.app-meses i', { scaleY: 0 }, { scaleY: 1, duration: .6, stagger: .06, ease: 'back.out(1.4)', overwrite: true })
+    };
     let atual = -1;
-    // a troca é disparada pela rolagem mas corre no próprio tempo: nunca para com duas telas pela metade
+    // a troca corre no próprio tempo, sem deixar duas telas ou dois textos sobrepostos
     const vai = i => {
+      i = Math.max(0, Math.min(n - 1, i));
       if (i === atual) return;
       const dir = i > atual ? 1 : -1, antes = atual; atual = i; marcaPasso(i);
-      telas.forEach((t, k) => gsap.to(t, { xPercent: k < i ? -30 : k > i ? 100 : 0, duration: antes < 0 ? 0 : .6, ease: 'power3.inOut', overwrite: true }));
-      textos.forEach((t, k) => k === i ? gsap.fromTo(t, { y: 36 * dir }, { y: 0, autoAlpha: 1, duration: .5, delay: antes < 0 ? 0 : .12, overwrite: true }) : gsap.to(t, { autoAlpha: 0, y: -30 * dir, duration: .2, ease: 'power2.in', overwrite: true }));
-      pecas.forEach((p, k) => k === i ? gsap.fromTo(p, { x: p.matches('.d') ? -70 : 70, scale: .7 }, { x: 0, scale: 1, autoAlpha: 1, duration: .7, delay: .3, ease: 'back.out(1.5)', overwrite: true }) : gsap.to(p, { autoAlpha: 0, scale: .85, duration: .2, overwrite: true }));
-      if (antes >= 0) gsap.fromTo(fone, { scale: .965 }, { scale: 1, duration: .7, ease: 'back.out(2)' });
+      telas.forEach((t, k) => {
+        if (antes < 0) gsap.set(t, { xPercent: k < i ? -30 : k > i ? 100 : 0, autoAlpha: k === i ? 1 : 0 });
+        else if (k === i) gsap.fromTo(t, { xPercent: 100 * dir, autoAlpha: 1 }, { xPercent: 0, autoAlpha: 1, duration: .45, ease: 'power3.out', overwrite: true });
+        else if (k === antes) gsap.to(t, { xPercent: -30 * dir, autoAlpha: 0, duration: .38, ease: 'power2.inOut', overwrite: true });
+        else gsap.set(t, { xPercent: k < i ? -30 : 100, autoAlpha: 0, overwrite: true });
+      });
+      textos.forEach((t, k) => {
+        if (antes < 0) gsap.set(t, { y: 0, autoAlpha: k === i ? 1 : 0 });
+        else if (k === i) gsap.fromTo(t, { y: 24 * dir, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .38, delay: .12, ease: 'power2.out', overwrite: true });
+        else gsap.to(t, { autoAlpha: 0, y: -18 * dir, duration: .12, ease: 'power2.in', overwrite: true });
+      });
+      pecas.forEach((p, k) => {
+        if (emCelular.matches) { gsap.set(p, { autoAlpha: 0, overwrite: true }); return; }
+        if (k === i) gsap.fromTo(p, { x: p.matches('.d') ? -50 : 50, scale: .75, autoAlpha: 0 }, { x: 0, scale: 1, autoAlpha: 1, duration: .55, delay: antes < 0 ? 0 : .22, ease: 'back.out(1.5)', overwrite: true });
+        else gsap.to(p, { autoAlpha: 0, scale: .85, duration: .15, overwrite: true });
+      });
       if (i !== 4) cenaNota.pause(0);
       aoChegar[i]?.();
     };
-    const st = ScrollTrigger.create({ trigger: '#bolso-trilho', start: 'top top', end: 'bottom bottom', scrub: lenis ? true : .4, onUpdate: s => { let i = 0; inicio.forEach((v, k) => { if (s.progress >= v) i = k; }); vai(i); },
-      animation: gsap.timeline({ defaults: { ease: 'none', duration: 1 } }).fromTo(fone, { rotationY: -16, rotationX: 6 }, { rotationY: 16, rotationX: -4 }, 0) });
+    vai(0);
+
+    let st = null, ignorarAte = 0, ticks = 0, tickDir = 0, ultimoTick = 0;
+    const alvoScroll = i => st ? st.start + passoCentro(i) * (st.end - st.start) : 0;
+    const rolaParaTela = i => {
+      if (!st) return;
+      ticks = 0;
+      ignorarAte = Date.now() + 650;
+      vai(i);
+      const y = alvoScroll(i);
+      if (lenis) lenis.scrollTo(y, { duration: .45 });
+      else scrollTo({ top: y, behavior: 'smooth' });
+    };
+
+    // Desktop e tablet: palco preso na rolagem; no mouse, 2 cliques da rodinha trocam 1 tela
+    mm.add('(min-width: 768px)', () => {
+      if (pecas[atual]) gsap.set(pecas[atual], { autoAlpha: 1, x: 0, scale: 1 });
+      st = ScrollTrigger.create({
+        trigger: trilhoBolso, start: 'top top', end: 'bottom bottom', scrub: lenis ? true : .35,
+        onUpdate: s => {
+          if (Date.now() < ignorarAte) return;
+          let i = 0; inicio.forEach((v, k) => { if (s.progress >= v) i = k; });
+          vai(i);
+        },
+        animation: gsap.timeline({ defaults: { ease: 'none', duration: 1 } }).fromTo(fone, { rotationY: -14, rotationX: 5 }, { rotationY: 14, rotationX: -4 }, 0)
+      });
+      const ent = gsap.from('.bolso-fone', { yPercent: 12, scale: .9, ease: 'none', scrollTrigger: { trigger: trilhoBolso, start: 'top 80%', end: 'top top', scrub: true } });
+
+      const aoRolarRoda = e => {
+        if (!comMouse.matches || e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const r = trilhoBolso.getBoundingClientRect();
+        if (r.top > 2 || r.bottom < innerHeight - 2) { ticks = 0; return; }
+        // trackpad contínuo continua no scroll normal
+        if (e.deltaMode !== 1 && Math.abs(e.deltaY) < 50) return;
+        const dir = Math.sign(e.deltaY);
+        if ((dir < 0 && atual <= 0) || (dir > 0 && atual >= n - 1)) { ticks = 0; return; }
+        e.preventDefault();
+        e.stopPropagation();
+        const agora = Date.now();
+        if (agora - ultimoTick > 900 || dir !== tickDir) { ticks = 0; tickDir = dir; }
+        ultimoTick = agora;
+        ticks++;
+        if (ticks >= 2) rolaParaTela(atual + dir);
+      };
+      addEventListener('wheel', aoRolarRoda, { passive: false, capture: true });
+
+      return () => {
+        removeEventListener('wheel', aoRolarRoda, { capture: true });
+        ent.scrollTrigger?.kill(); ent.kill();
+        st?.kill(); st = null;
+        gsap.set(fone, { clearProps: 'transform' });
+      };
+    });
+
+    // Celular: sem sticky/scroll preso — troca por setas, bolinhas ou swipe horizontal
+    mm.add('(max-width: 767px)', () => {
+      gsap.set(fone, { rotationY: 0, rotationX: 0, scale: 1 });
+      gsap.set(pecas, { autoAlpha: 0 });
+      let tx = 0, ty = 0, tocando = false;
+      const onStart = e => { if (e.touches.length !== 1) return; tocando = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+      const onEnd = e => {
+        if (!tocando || !e.changedTouches.length) return;
+        tocando = false;
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) vai(atual + (dx < 0 ? 1 : -1));
+      };
+      const onCancel = () => { tocando = false; };
+      fone.addEventListener('touchstart', onStart, { passive: true });
+      fone.addEventListener('touchend', onEnd, { passive: true });
+      fone.addEventListener('touchcancel', onCancel, { passive: true });
+      return () => {
+        fone.removeEventListener('touchstart', onStart);
+        fone.removeEventListener('touchend', onEnd);
+        fone.removeEventListener('touchcancel', onCancel);
+      };
+    });
+
     // a aura nasce junto com o celular: o contorno sobe pelos dois lados, fecha no topo e solta uma onda pelo fundo
     gsap.timeline({ scrollTrigger: naTela('.bolso-fone', { start: 'top 72%' }) }).fromTo('#contorno', { '--a': '-14deg' }, { '--a': '180deg', duration: 1.3, ease: 'power2.inOut' }, 0).fromTo('.halo', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.5, ease: 'power2.out' }, .2)
       .add(() => { const c = fone.getBoundingClientRect(); est.ox = c.left + c.width / 2; est.oy = c.top + c.height * .3; gsap.fromTo(est, { onda: 0 }, { onda: 1, duration: 1.5, ease: 'power2.out', onComplete: () => { est.onda = 0; } }); }, 1.15)
       .to('#contorno', { scale: 1.035, duration: .16, repeat: 1, yoyo: true, ease: 'sine.inOut' }, 1.2);
-    vai(0);
-    $$('.bolso-indice button').forEach((b, i) => b.addEventListener('click', () => rolaAte(st.start + (inicio[i] + PESO[i] / total * .4) * (st.end - st.start))));
+
+    $$('.bolso-indice button').forEach((b, i) => b.addEventListener('click', () => emCelular.matches || !st ? vai(i) : rolaParaTela(i)));
+    $('.bolso-seta.ant')?.addEventListener('click', () => vai(atual - 1));
+    $('.bolso-seta.prox')?.addEventListener('click', () => vai(atual + 1));
     gsap.from('#t-bolso', { scale: .72, ease: 'none', scrollTrigger: { trigger: '#t-bolso', start: 'top 100%', end: 'top 35%', scrub: .5 } });
-    gsap.from('.bolso-fone', { yPercent: 14, scale: .88, ease: 'none', scrollTrigger: { trigger: '#bolso-trilho', start: 'top 80%', end: 'top top', scrub: true } });
   })();
 
   /* ---------- Celular e computador: entram uma vez, e o primeiro recebimento se marca sozinho ---------- */
