@@ -7,12 +7,26 @@
 /* CONFIGURAÇÃO -------------------------------------------------------------
    Preencha com os dados reais. O que ficar vazio não aparece no site.        */
 const CONTATO = {
-  linkConhecer: '',   // destino de "Quero conhecer a NOUWE" (ex.: página de cadastro)
-  whatsapp: '',       // só números, com DDI e DDD
+  whatsapp: '',       // OBRIGATÓRIO antes de publicar: só números, com 55 e DDD. Todos os botões de conversa usam este número
+  linkConhecer: '',   // opcional: página de compra. Preenchida, os botões dos dois planos abrem ela em vez do WhatsApp
   email: '',
   instagram: '',      // endereço completo, começando com https://
   linkedin: ''
 };
+// contabil: honorário mensal em reais. Com 0, o segundo plano mostra "R$ 99 + serviço contábil"; com 200, mostra "R$ 299".
+const PRECO = { sistema: 99, contabil: 150 };
+// Aparecem no rodapé. privacidade: endereço da página da política de privacidade.
+const EMPRESA = { razaoSocial: '', cnpj: '', contador: '', crc: '', endereco: '', privacidade: '' };
+// Dúvidas que mais travaram a compra no teste. Escreva a resposta real entre as aspas; vazia, a pergunta não aparece.
+const PERGUNTAS = [
+  ['O preço vale para todos os profissionais?', ''],
+  ['Quem traz os meus pacientes do sistema que uso hoje?', ''],
+  ['Como é a troca de contador?', ''],
+  ['Quais bancos e prefeituras funcionam?', ''],
+  ['A inteligência artificial movimenta o meu dinheiro?', ''],
+  ['Os lembretes saem pelo WhatsApp?', ''],
+  ['Como vocês protegem os dados dos pacientes?', '']
+];
 
 (() => {
   'use strict';
@@ -28,14 +42,36 @@ const CONTATO = {
   /* ---------- Partes que funcionam mesmo sem o GSAP ---------- */
 
   // Contatos e destino do botão final
+  const zap = texto => `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(texto)}`;
   const canais = [
-    ['WhatsApp', CONTATO.whatsapp && `https://wa.me/${CONTATO.whatsapp}`], ['E-mail', CONTATO.email && `mailto:${CONTATO.email}`],
+    ['WhatsApp', CONTATO.whatsapp && zap('Olá! Vi o site da NOUWE e quero saber mais.')], ['E-mail', CONTATO.email && `mailto:${CONTATO.email}`],
     ['Instagram', CONTATO.instagram], ['LinkedIn', CONTATO.linkedin]
   ].filter(c => c[1]);
   canais.forEach(([nome, url]) => { const li = document.createElement('li'), a = document.createElement('a'); a.textContent = nome; a.href = url; li.append(a); $('#rodape-contato').append(li); });
   $('#rodape-contato').hidden = !canais.length;
-  const destino = CONTATO.linkConhecer || canais[0]?.[1];
-  if (destino) $('#botao-final').href = destino;
+  $$('[data-zap]').forEach(a => {
+    const compra = 'plano' in a.dataset && CONTATO.linkConhecer;
+    if (compra || CONTATO.whatsapp) { a.href = compra || zap(a.dataset.zap); a.target = '_blank'; a.rel = 'noopener'; }
+    else a.addEventListener('click', e => { e.preventDefault(); alert('Falta o número do WhatsApp. Preencha CONTATO.whatsapp no começo do arquivo script.js.'); });
+  });
+  // O botão flutuante some onde a própria seção já tem botão de conversa
+  const comBotao = new Set(), olho = new IntersectionObserver(itens => {
+    itens.forEach(i => comBotao[i.isIntersecting ? 'add' : 'delete'](i.target));
+    $('#zap').classList.toggle('visivel', !comBotao.size);
+  }, { rootMargin: '-60% 0px 0px 0px' });
+  $$('#inicio, #preco, #perguntas, #comecar, .rodape').forEach(e => olho.observe(e));
+
+  // Planos: com o honorário informado, o segundo plano mostra o valor fechado
+  const emReais = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0 });
+  $$('[data-preco]').forEach(e => { e.textContent = emReais(PRECO.sistema); });
+  if (PRECO.contabil > 0) $('#preco-completo').innerHTML = `${emReais(PRECO.sistema + PRECO.contabil)} <small>por mês</small>`;
+
+  // Perguntas respondidas e dados da empresa
+  PERGUNTAS.filter(p => p[1]).forEach(([pergunta, resposta]) => { const d = document.createElement('details'), t = document.createElement('summary'), r = document.createElement('p'); t.textContent = pergunta; r.textContent = resposta; d.append(t, r); $('#lista-perguntas').append(d); });
+  const dados = [EMPRESA.razaoSocial, EMPRESA.cnpj && `CNPJ ${EMPRESA.cnpj}`, EMPRESA.contador && `Contador responsável: ${EMPRESA.contador}`, EMPRESA.crc && `CRC ${EMPRESA.crc}`, EMPRESA.endereco].filter(Boolean);
+  $('#rodape-empresa').textContent = dados.join(' · ');
+  if (EMPRESA.privacidade) { const a = document.createElement('a'); a.href = EMPRESA.privacidade; a.textContent = 'Política de privacidade'; $('#rodape-empresa').append(dados.length ? ' · ' : '', a); }
+  $('#rodape-empresa').hidden = !dados.length && !EMPRESA.privacidade;
   $('#ano').textContent = new Date().getFullYear();
 
   // Tema claro e escuro. O novo modo se abre em círculo a partir do botão, onde o navegador permite
@@ -270,7 +306,10 @@ const CONTATO = {
 
   function abertura(aoFim) {
     const caixa = $('#abertura');
-    if (location.hash || scrollY > 40) { caixa.remove(); aoFim(); return; }
+    // a abertura roda sempre, do topo; quem chegou por um link de seção (#...) é levado a ela no fim
+    const ancora = location.hash; ScrollTrigger.clearScrollMemory('manual');
+    if (ancora) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
     raiz.classList.add('abrindo'); abrindo = true; lenis?.stop();
     caixa.style.animation = 'none';
 
@@ -279,7 +318,8 @@ const CONTATO = {
     // com o N de partículas em cima, só o nome aparece embaixo, centrado; os dois sobem juntos e o N vira o símbolo do logo
     const nome = gl ? { x: -m.width * 59 / 326, y: (altN + vao) / 2 } : { x: 0, y: 0 }, t = gl ? 1.55 : .7;
     gsap.set(marca, { ...nome, visibility: 'visible' }); gsap.set(gl ? '.abertura-simbolo > g' : '.ab-ponto', gl ? { opacity: 0 } : { scale: 0, transformOrigin: '50% 50%' }); if (gl) gsap.set('.ab-traco', { strokeDashoffset: 0 });
-    const tl = gsap.timeline();
+    const RITMO = 1.25; // velocidade da abertura: 1.25 dá cerca de 3 s; menor é mais lenta, maior é mais rápida
+    const tl = gsap.timeline().timeScale(RITMO);
     const simbolo = em => tl.to('.ab-traco', { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, em).to('.ab-ponto', { scale: 1, duration: .25, stagger: .3 }, em).to('.ab-divisa', { strokeDashoffset: 0, duration: .3 }, em + .2);
     if (gl) {
       Object.assign(est, { forma: 0, denso: 0, po: 1, x: cx, y: cy, larg: larg * 1.15, giro: -2.2, forca: .25, brilho: 1, ox: cx, oy: cy, onda: 0 });
@@ -296,7 +336,7 @@ const CONTATO = {
     function comecaPagina() { comecou = true; raiz.classList.add('entrando'); aoFim(); }
     function saida() {
       if (comecou) return;
-      const a = marca.getBoundingClientRect(), b = alvo.getBoundingClientRect(); v = gsap.timeline();
+      const a = marca.getBoundingClientRect(), b = alvo.getBoundingClientRect(); v = gsap.timeline().timeScale(RITMO);
       const voa = { duration: 1, ease: 'power3.inOut' };
       v.to(marca, { x: nome.x + b.left + b.width / 2 - a.left - a.width / 2, y: nome.y + b.top + b.height / 2 - a.top - a.height / 2, scale: b.width / a.width, ...voa }, 0);
       // o N viaja preso à palavra: enquanto o conjunto sobe, ele encolhe, abre para a esquerda e desce até o lugar do símbolo
@@ -306,7 +346,7 @@ const CONTATO = {
         .to('.abertura-simbolo > g', { opacity: 1, duration: .22, ease: 'none' }, .72).to('.ab-divisa', { strokeDashoffset: 0, duration: .3 }, .7).add(() => soltaPo(1), .92);
       v.add(comecaPagina, .85).add(fim, 1.1);
     }
-    function fim() { lenis?.start(); raiz.classList.remove('abrindo', 'entrando'); caixa.remove(); ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => removeEventListener(e, pula)); ScrollTrigger.refresh(); }
+    function fim() { lenis?.start(); raiz.classList.remove('abrindo', 'entrando'); caixa.remove(); ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => removeEventListener(e, pula)); ScrollTrigger.refresh(); if (ancora) { history.replaceState(null, '', ancora); document.getElementById(ancora.slice(1))?.scrollIntoView(); } }
     // qualquer gesto pula a abertura
     function pula() { if (comecou || !abrindo) return; tl.kill(); v?.kill(); soltaPo(.6); comecaPagina(); gsap.to(caixa, { opacity: 0, duration: .25, onComplete: fim }); }
     ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(e => addEventListener(e, pula, { passive: true }));
@@ -439,7 +479,7 @@ const CONTATO = {
     ia: m => gsap.timeline().from($$('circle', m), { scale: 0, transformOrigin: '50% 50%', stagger: .15, duration: .5, ease: 'back.out(2)' }).fromTo($$('.vivo', m), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, .1).to($$('.vivo', m), { strokeDashoffset: -1, duration: 1.1, ease: 'power2.inOut' }).fromTo($$('.vivo', m), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' })
   };
   // o que aparece sobre a foto quando cada módulo age: ícone, título e detalhe
-  const AVISOS = [['agenda', 'Retorno marcado', 'Lara Nogueira, 04/01 às 09:00'], ['conversa', 'Lembrete enviado', 'Beatriz, amanhã às 15:00'], ['nota', 'Nota fiscal emitida', 'NFS-e autorizada'], ['banco', 'Pix identificado', '+ R$ 250,00, ligado ao atendimento'], ['dinheiro', 'Financeiro atualizado', 'Resultado do mês: + R$ 3.600,00'], ['alerta', 'Pendência separada para você', '1 conta a receber em atraso']];
+  const AVISOS = [['agenda', 'Retorno marcado', 'Lara Nogueira, 04/01 às 10:00'], ['conversa', 'Lembrete enviado', 'Beatriz, amanhã às 15:00'], ['nota', 'Nota fiscal emitida', 'NFS-e autorizada'], ['banco', 'Pix identificado', '+ R$ 250,00, ligado ao atendimento'], ['dinheiro', 'Financeiro atualizado', 'Resultado do mês: + R$ 3.600,00'], ['alerta', 'Pendência separada para você', '1 conta a receber em atraso']];
   const aviso = $('#nucleo-aviso'); let moduloAtual = -1, relogio, avisoTl, emCena = false;
   const ativa = (i, espera = 3000) => {
     clearTimeout(relogio); relogio = setTimeout(() => { const n = moduloAtual + 1; if (noCelular.matches) desliza(n); ativa(n % 6); }, espera);
@@ -639,6 +679,13 @@ const CONTATO = {
     $('#repetir').addEventListener('click', () => tl.play(0));
     gsap.from('#console', { y: 90, scale: .95, ease: 'none', scrollTrigger: { trigger: '#console', start: 'top bottom', end: 'top 55%', scrub: true } });
   })();
+
+  /* ---------- Contabilidade e preço: a linha corre pelos passos até o contador; os planos sobem ---------- */
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#passos', start: 'top 78%', end: 'top 42%', scrub: .5 } })
+    .fromTo('#passos', { '--linha-ate': 0 }, { '--linha-ate': 1, duration: 1 }, 0).from('#passos li:not(.passo-contador)', { opacity: .2, duration: .2, stagger: .22 }, .04).from('.passo-contador', { scale: .92, duration: .28 }, .7);
+  gsap.from('.plano', { y: 60, autoAlpha: 0, stagger: .15, clearProps: 'all', scrollTrigger: naTela('#planos') });
+  // abrir uma resposta muda a altura da página
+  $$('#lista-perguntas details').forEach(d => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
 
   /* ---------- Para quem: as ilustrações se desenham ---------- */
   gsap.timeline({ scrollTrigger: naTela('#leque') }).from('.leque-item', { xPercent: i => 40 + i % 5 * 25, autoAlpha: 0, stagger: .07, duration: .9, ease: 'expo.out', clearProps: 'transform' }).from('.leque-item path', { strokeDashoffset: 1, duration: 1.1, stagger: .05, ease: 'power2.inOut' }, .25).from('.leque-item circle', { scale: 0, transformOrigin: '50% 50%', stagger: .08, duration: .4, ease: 'back.out(3)' }, .9);

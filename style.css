@@ -171,7 +171,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-stopped { overflow: c
 .hero-dentro { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; min-height: min(100svh, 61.25rem); padding-block: 6.5rem 3rem; }
 .hero h1 { font-size: clamp(2.375rem, 5.15vw, 4.875rem); line-height: 1.02; }
 .linha { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; } .linha > span { display: block; }
-.hero .intro { margin-top: 1.75rem; max-width: 44ch; } .hero .acoes { margin-top: 2.25rem; }
+.hero .intro { margin-top: 1.75rem; max-width: 44ch; } .hero .intro strong { color: var(--texto); font-weight: 600; } .hero .acoes { margin-top: 2.25rem; }
 .palco { position: relative; height: 43.75rem; display: grid; place-items: center; perspective: 93.75rem; }
 .palco-3d { transform-style: preserve-3d; } .palco .fone { --fone: 19.75rem; margin-left: 2.75rem; }
 .avisos { position: absolute; inset: 0; }
@@ -203,7 +203,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-stopped { overflow: c
 .solucao-texto { max-width: 24ch; font-size: clamp(1.5625rem, 2.9vw, 2.625rem); font-weight: 600; font-stretch: 108%; letter-spacing: -.03em; line-height: 1.14; text-wrap: balance; }
 .solucao-aneis { display: none; }
 /* cena fixa: ligada pelo script. A seção é o trilho, a cena fica presa enquanto a página corre */
-.problema.trilho { height: 380vh; }
+.problema.trilho { height: 260vh; }
 .problema-cena.cena { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: none; padding: 0; overflow: hidden; }
 .cena .problema-titulo { position: absolute; left: 50%; top: 50%; width: min(41.25rem, 46vw); max-width: none; font-size: clamp(2rem, 3.3vw, 3.25rem); text-align: center; translate: -50% -50%; }
 .cena .peso { display: block; margin: 0; } .cena .peso li { position: absolute; width: clamp(13.75rem, 18.5vw, 18.125rem); will-change: transform; } .cena .peso .v { height: clamp(4.375rem, 11vh, 6.75rem); }
@@ -330,15 +330,40 @@ html:not(.js) .bolso-textos { display: grid; gap: 1.75rem; }
 .rotina-meio { position: relative; margin-top: 3.75rem; height: 26.25rem; } .rotina-meio > svg { width: 100%; height: 100%; overflow: visible; } .fios-cel { display: none; } #fios path { fill: none; stroke: url(#grad-fios); stroke-width: 3; stroke-linecap: round; } #fios .luz { stroke: var(--lilas-claro); stroke-width: 5; stroke-dasharray: .05 1; filter: drop-shadow(0 0 .375rem var(--lilas)); } [data-tema="claro"] #fios .luz { stroke: #5b41b8; }
 .rotina-no { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 7.75rem; height: 7.75rem; margin: -3.875rem; border-radius: 2.375rem; background: linear-gradient(150deg, var(--cartao-2), var(--cartao)); border: 1px solid var(--lilas); box-shadow: 0 0 5.625rem -.375rem var(--lilas); } .rotina-no svg { width: 4.5rem; height: 3rem; }
 
+/* 14B. CONTABILIDADE ------------------------------------------------------- */
+.passos { --linha-ate: 1; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.55fr); gap: 2rem; align-items: stretch; margin-top: 4.5rem; }
+.passos::before, .passos::after { content: ""; position: absolute; left: 0; right: 30%; top: 3.625rem; height: 3px; border-radius: 2px; background: var(--linha); } .passos::after { background: var(--lilas); transform: scaleX(var(--linha-ate)); transform-origin: left; }
+.passos li { position: relative; z-index: 1; padding-top: 2rem; } .passos h3 { margin-top: 1.5rem; font-size: 1.375rem; } .passos p { margin-top: .5rem; color: var(--fraco); }
+.passo-ic { display: grid; place-items: center; width: 3.375rem; height: 3.375rem; border: 3px solid var(--lilas); border-radius: 50%; background: var(--fundo); color: var(--lilas-texto); }
+.passos .passo-contador { display: flex; flex-direction: column; padding: 2rem; border-radius: 1.75rem; background: var(--lilas); color: var(--sobre-lilas); } .passo-contador h3 { margin-top: 3.5rem; font-size: clamp(1.625rem, 2.3vw, 2rem); font-stretch: 110%; letter-spacing: -.03em; line-height: 1.1; } .passos .passo-contador p { color: inherit; font-size: 1.125rem; }
+.passo-simb { width: 5rem; height: 3.25rem; filter: brightness(0); } /* o símbolo tem cor fixa */
+
+/* 14C. PLANOS -------------------------------------------------------------- */
+.frase { display: inline-block; } .planos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 4rem; }
+.plano { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3vw, 2.75rem); border: 1px solid var(--linha); border-radius: 1.75rem; background: var(--cartao); } .plano h3 { font-size: 1.5rem; letter-spacing: -.025em; } .plano-para { min-height: 2lh; margin-top: .5rem; text-wrap: balance; color: var(--fraco); }
+.valor { margin-top: 1.75rem; font-size: clamp(2.75rem, 5vw, 4.25rem); font-weight: 600; font-stretch: 112%; letter-spacing: -.04em; line-height: 1.05; } .valor small { display: inline-block; font-size: 1.125rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--fraco); }
+.plano ul { display: grid; gap: .75rem; margin-block: 2rem; } .plano li { display: flex; gap: .75rem; } .plano .ico { color: var(--lilas-texto); margin-top: .125rem; } .plano .botao { margin-top: auto; }
+.completo { background: var(--lilas); border-color: var(--lilas); color: var(--sobre-lilas); } .completo .plano-para, .completo small, .completo .ico { color: inherit; } .completo .botao { background: var(--sobre-lilas); color: #f5f3fb; } .completo :focus-visible { outline-color: var(--sobre-lilas); }
+.planos-duvida { margin-top: 1.75rem; text-align: center; color: var(--fraco); } .planos-duvida a { display: inline-block; padding-block: .625rem; color: var(--texto); font-weight: 600; text-underline-offset: .25em; }
+
+/* 14D. PERGUNTAS ----------------------------------------------------------- */
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.perguntas details { border-bottom: 1px solid var(--linha); } .perguntas summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; padding-block: 1rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; } .perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: "+"; flex: none; color: var(--lilas-texto); font-size: 1.75rem; font-weight: 400; line-height: 1; transition: rotate .3s var(--sai); } .perguntas [open] summary::after { rotate: 45deg; } .perguntas details p { max-width: 60ch; padding-bottom: 1.5rem; color: var(--fraco); }
+.seu-caso { grid-column: -2 / -1; margin-top: 1.5rem; } .seu-caso h3 { font-size: 1.5rem; letter-spacing: -.025em; } .seu-caso p { margin-block: .5rem 1.5rem; color: var(--fraco); }
+.zap { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: .625rem; min-height: 3.5rem; padding: 0 1.5rem; border-radius: 999px; background: var(--lilas); color: var(--sobre-lilas); font-weight: 600; text-decoration: none; box-shadow: 0 .875rem 2.5rem -.75rem var(--lilas); opacity: 0; visibility: hidden; translate: 0 1rem; transition: opacity .3s, translate .4s var(--sai), visibility .3s; }
+.zap.visivel { opacity: 1; visibility: visible; translate: 0 0; } .zap:hover { background: var(--lilas-claro); }
+
 /* 15. CHAMADA FINAL: o N é formado pelas partículas do fundo ---------------- */
-.final { position: relative; display: grid; align-items: center; min-height: 100svh; overflow: clip; }
+.rotina { padding-bottom: clamp(2rem, 4vw, 4rem); }
+.final { position: relative; display: grid; align-items: center; min-height: 85svh; overflow: clip; }
 .final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(max(44%, 15rem) 50% at 50% 51%, color-mix(in srgb, var(--fundo) var(--cobre), transparent) 45%, transparent); }
 .final-dentro { position: relative; display: grid; justify-items: center; gap: 1.875rem; padding-block: 8.75rem; text-align: center; } .final h2 { max-width: 19ch; font-size: clamp(2.1875rem, 5.5vw, 5.375rem); letter-spacing: -.04em; line-height: 1.03; } .final .intro { color: var(--texto); }
 .botao.grande { min-height: 4.5rem; margin-top: .875rem; padding: 0 2.75rem; font-size: 1.25rem; overflow: hidden; box-shadow: 0 1.25rem 4.375rem -1.125rem var(--lilas); } .botao.grande::before { content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 50%); width: 21.25rem; height: 21.25rem; margin: -10.625rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--lilas-claro) 30%, transparent 68%); transform: scale(0); transition: transform .55s cubic-bezier(.2, .8, .2, 1); } .botao.grande:hover::before { transform: scale(1); } .botao.grande:hover { background: var(--lilas); } .botao.grande span { position: relative; }
 
 /* 16. RODAPÉ --------------------------------------------------------------- */
 .rodape { padding-block: 4rem 2.25rem; border-top: 1px solid var(--linha); } .rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem 4.5rem; } .rodape-marca img { width: 14.375rem; } .rodape-marca p { max-width: 42ch; margin-top: 1.25rem; color: var(--fraco); font-size: 1rem; }
-.rodape nav { display: grid; grid-template-columns: auto auto; gap: 0 3rem; align-content: start; } .rodape nav a, .rodape-contato a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; color: var(--fraco); } .rodape nav a:hover, .rodape-contato a:hover { color: var(--texto); text-decoration: underline; text-decoration-color: var(--lilas); text-underline-offset: .375rem; } .rodape-direitos { margin-top: 3rem; color: var(--fraco); font-size: .9062rem; }
+.rodape nav { display: grid; grid-template-columns: auto auto; gap: 0 3rem; align-content: start; } .rodape nav a, .rodape-contato a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; color: var(--fraco); } .rodape nav a:hover, .rodape-contato a:hover { color: var(--texto); text-decoration: underline; text-decoration-color: var(--lilas); text-underline-offset: .375rem; } .rodape-empresa { margin-top: 3rem; color: var(--fraco); font-size: .9062rem; } .rodape-empresa + .rodape-direitos { margin-top: .5rem; } .rodape-empresa[hidden] + .rodape-direitos { margin-top: 3rem; } .rodape-direitos { margin-top: 3rem; color: var(--fraco); font-size: .9062rem; }
 
 
 /* 17. TABLET E CELULAR ------------------------------------------------------ */
@@ -353,11 +378,30 @@ html:not(.js) .bolso-textos { display: grid; gap: 1.75rem; }
 }
 @media (max-width: 999px) {
   .hero-dentro { grid-template-columns: minmax(0, 1fr); padding-top: 8.25rem; min-height: 0; } .palco { margin-top: 1.875rem; height: 41.25rem; max-width: 38.75rem; width: 100%; justify-self: center; }
-  .cabeca-dupla, .duas-grade { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .duas-grade { gap: 2.75rem; }
+  .cabeca-dupla, .perguntas-grade, .duas-grade { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .duas-grade { gap: 2.75rem; }
   .bolso-grade { grid-template-columns: minmax(0, 1fr) auto; } .bolso-indice { display: none; } .peca.d { left: 40%; } .peca.e { right: 56%; }
-  .tres { grid-template-columns: 1fr 1fr; } .destino { grid-column: 1/-1; } .fluxo, .indic { grid-column: span 12; } .indic { display: grid; grid-template-columns: auto 1fr; gap: 0 2rem; align-items: center; } .indic h4 { grid-column: 1/-1; }
+  .tres { grid-template-columns: 1fr 1fr; } .destino { grid-column: 1/-1; } .fluxo, .indic { grid-column: span 12; } .indic { display: grid; grid-template-columns: 11rem 1fr; gap: 0 2rem; align-items: center; } .indic h4 { grid-column: 1/-1; }
   .tarefas li { grid-template-columns: 10.625rem minmax(1.5rem, .4fr) 2.375rem minmax(0, 2.3fr); padding: 0 1.25rem; }
 }
+/* tablet em pé: seis cartões sem encostar um no outro */
+@media (min-width: 768px) and (max-width: 999px) {
+  .cena .peso li { width: 25vw; } .cena .p1, .cena .p4 { left: 4%; } .cena .p2, .cena .p5 { left: 37.5%; } .cena .p3, .cena .p6 { right: 4%; }
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .cena .v-conversa { padding: .625rem; font-size: .75rem; } .cena .v-conversa span { margin: 0 0 .25rem; padding: 2px .4375rem; white-space: nowrap; } .cena .v-conversa b { right: .375rem; top: auto; bottom: .25rem; width: 1.25rem; height: 1.25rem; }
+}
+/* telas sem a barra: ao descer, o seletor de tema fica dentro do menu para não cobrir o texto */
+@media (max-width: 1180px) {
+  .descido:not(.aberto) .tema { opacity: 0; visibility: hidden; }
+}
+/* contabilidade em pé: a linha desce pelos passos até o contador */
+@media (max-width: 999px) {
+  .passos { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 2.5rem; } .passos::before, .passos::after { left: 1.6875rem; right: auto; top: 1rem; bottom: 3rem; width: 3px; height: auto; margin-left: -1.5px; } .passos::after { transform: scaleY(var(--linha-ate)); transform-origin: top; }
+  .passos li:not(.passo-contador) { min-height: 7rem; padding: 0 0 1.75rem 5rem; } .passo-ic { position: absolute; left: 0; top: 0; } .passos h3 { margin-top: 0; padding-top: .25rem; } .passos .passo-contador { padding: 1.5rem; } .passos .passo-contador h3 { margin-top: 1.5rem; }
+}
+/* notebook estreito: um item a menos, para o botão não entrar embaixo do seletor de tema */
+@media (min-width: 1181px) and (max-width: 1279px) { .topo-nav a:last-child { display: none; } }
+@media (max-width: 359px) { .js .marca img { width: 7.25rem; } }
 /* CELULAR: composição própria, não a do computador encolhida --------------- */
 @media (max-width: 767px) {
   .marca img { width: 9.375rem; }
@@ -365,7 +409,7 @@ html:not(.js) .bolso-textos { display: grid; gap: 1.75rem; }
   .palco { height: 36.875rem; margin: 3rem 0 6.5rem; } .palco .fone { --fone: 17rem; margin-left: 0; }
   .aviso, .peca { font-size: .8125rem; padding: .5625rem .8125rem .5625rem .5625rem; border-radius: .9375rem; } .aviso b, .peca b { font-size: .8438rem; } .aviso-ic { width: 2.125rem; height: 2.125rem; border-radius: .625rem; } .a3, .a5 { display: none; } .a1 { left: -.5rem; top: 3%; } .a2 { right: -.5rem; top: 49%; } .a4 { left: -.5rem; right: auto; top: auto; bottom: 17%; }
   /* a mesma cena do computador: título em cima, seis cartões embaixo, todos voam para o centro */
-  .problema-cena { padding-block: 4.5rem; } .problema.trilho { height: 280vh; } .cena .problema-titulo { top: 5.25rem; width: calc(100% - 2.5rem); font-size: clamp(1.5rem, 7.1vw, 2.125rem); translate: -50% 0; }
+  .problema-cena { padding-block: 4.5rem; } .problema.trilho { height: 210vh; } .cena .problema-titulo { top: 5.25rem; width: calc(100% - 2.5rem); font-size: clamp(1.5rem, 7.1vw, 2.125rem); translate: -50% 0; }
   .cena .peso { position: absolute; left: .875rem; right: .875rem; bottom: 1.125rem; display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; } .cena .peso li { position: relative; inset: auto; width: auto; padding: .5rem .5rem .6875rem; border-radius: 1rem; font-size: clamp(.7812rem, 3.5vw, .9062rem); line-height: 1.3; } .cena .peso p { padding-inline: .25rem; } .cena .peso .v { height: clamp(3rem, 9.6svh, 5.25rem); margin-bottom: .5rem; border-radius: .625rem; font-size: .7188rem; }
   .cena .v-conversa { padding: .5rem; } .cena .v-conversa span { margin-bottom: .25rem; padding: 2px .5rem; } .cena .v-conversa b { right: .5rem; top: .5rem; width: 1.375rem; height: 1.375rem; } .cena .v-agenda { gap: .3125rem; padding: .5625rem; } .cena .v-confere { padding: .25rem .625rem; } .cena .peso .v-saldo, .cena .peso .v-relogio { font-size: 1.375rem; } .cena .v-saldo s { width: 4.375rem; height: 1.375rem; } .cena .v-relogio svg { width: 2.375rem; } .cena .v-janelas i { height: 3.5rem; top: .375rem; } .cena .v-janelas i:nth-child(2) { top: .75rem; } .cena .v-janelas i:nth-child(3) { top: 1.125rem; } .cena .v-janelas .ico { width: 1.125rem; margin-top: .375rem; }
   .solucao-aneis i { width: 16.25rem; height: 16.25rem; margin: -8.125rem; } .cena .solucao { padding-inline: 1.5rem; }
@@ -373,7 +417,7 @@ html:not(.js) .bolso-textos { display: grid; gap: 1.75rem; }
   .hub { display: block; margin-top: 2.25rem; } .nucleo { aspect-ratio: 4/5; border-radius: 1.75rem; } .nucleo img { object-position: 50% 50%; } .hub-nota { margin: 0; text-align: center; }
   .hub-cartoes { display: flex; gap: .75rem; margin-inline: calc(-1 * var(--margem)); padding: 1.5rem var(--margem); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); scrollbar-width: none; } .hub-cartoes::-webkit-scrollbar { display: none; }
   .hub-cartoes .modulo { flex: 0 0 min(78vw, 20rem); scroll-snap-align: start; } .modulo.copia { display: block; } .hub-cartoes .copia + .copia { scroll-snap-align: none; }
-  .js .bolso-trilho { height: auto; } .js .bolso-palco { position: relative; top: auto; height: auto; overflow: visible; padding-block: 1.75rem 2.5rem; } .bolso-grade { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1rem; padding-top: 0; } .js .bolso-textos { width: 100%; height: 7.25rem; text-align: center; } .js .bolso-textos article { justify-items: center; } .bolso-textos h3, .bolso-textos .forte h3 { font-size: 1.45rem; } .bolso-textos p { margin-top: .45rem; font-size: .9688rem; line-height: 1.4; } .bolso-fone { touch-action: pan-y; } .bolso-fone .fone { --fone: min(72vw, 19rem); }
+  .js .bolso-trilho { height: auto; } .js .bolso-palco { position: relative; top: auto; height: auto; overflow: visible; padding-block: 1.75rem 2.5rem; } .bolso-grade { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1rem; padding-top: 0; } .js .bolso-textos { width: 100%; height: 7.25rem; text-align: center; } .js .bolso-textos article { justify-items: center; } .bolso-textos h3, .bolso-textos .forte h3 { font-size: 1.45rem; } .bolso-textos p { margin-top: .45rem; font-size: .9688rem; line-height: 1.4; } .bolso-fone { touch-action: pan-y; } .bolso-fone .fone { --fone: min(82vw, 21rem); }
   .bolso-fone .pecas { display: none; }
   .bolso-nav { display: flex; align-items: center; justify-content: center; gap: .375rem; margin-top: .5rem; }
   .bolso-seta { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--linha); border-radius: 50%; background: var(--cartao); color: var(--texto); transition: opacity .25s, transform .2s var(--sai); }
@@ -395,6 +439,7 @@ html:not(.js) .bolso-textos { display: grid; gap: 1.75rem; }
   .com h3 { padding: 0; } .com li { padding-left: 0; } .com h3 { display: flex; align-items: center; height: 4.5rem; margin: -4.5rem 0 0; padding-left: .5rem; font-size: 1.5rem; }
   .com ul { --ate: 1; position: relative; padding-top: .5rem; } .com ul::before, .com ul::after { content: ""; position: absolute; left: calc(-3rem - 1px); top: 0; bottom: 1.625rem; width: 3px; border-radius: 2px; background: var(--linha); } .com ul::after { background: var(--lilas); transform: scaleY(var(--ate)); transform-origin: top; }
   .com li { --aceso: 1; position: relative; } .com li::before { content: ""; position: absolute; z-index: 1; left: -3rem; top: 50%; width: 1rem; height: 1rem; margin: -.5rem 0 0 calc(-.5rem + .5px); border-radius: 50%; background: color-mix(in srgb, var(--lilas) calc(var(--aceso) * 100%), var(--fundo)); border: 2px solid var(--lilas); }
+  .zap { width: 3.5rem; padding: 0; justify-content: center; box-shadow: 0 0 0 .25rem var(--fundo); } .zap span { display: none; }  .seu-caso .botao { flex: 1 1 100%; } .planos { grid-template-columns: minmax(0, 1fr); margin-top: 2.25rem; } .plano-para { min-height: 0; } .plano .botao { width: 100%; padding-inline: .5rem; white-space: normal; }
   .final-dentro { gap: 1.375rem; } .botao.grande { width: 100%; padding: 0 1.25rem; min-height: 4rem; font-size: 1.125rem; } .rodape nav { gap: 0 2rem; }
 }
 
