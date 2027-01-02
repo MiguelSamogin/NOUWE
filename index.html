@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOUWE | Inteligência que executa</title>
   <meta name="claude:search" content="Site institucional da NOUWE, plataforma de gestão com serviço de contabilidade para profissionais da saúde, do bem-estar e da beleza. Apresenta agenda, comunicação com pacientes, notas fiscais, integração bancária, financeiro e inteligência artificial, com demonstrações animadas e modos claro e escuro.">
-  <meta name="description" content="Sistema de gestão para quem atende em saúde, bem-estar e beleza: agenda, pacientes, notas fiscais e financeiro no celular. Com ou sem contabilidade.">
+  <meta name="description" content="Sistema de gestão para quem atende em saúde, bem-estar e beleza: agenda, pacientes, notas fiscais e financeiro por R$ 99 por mês. Com o nosso contador junto, R$ 249.">
   <meta name="theme-color" content="#07050e">
   <meta property="og:title" content="NOUWE | Inteligência que executa">
-  <meta property="og:description" content="Sistema de gestão para quem atende, com ou sem contabilidade.">
+  <meta property="og:description" content="Sistema de gestão e contador na mesma empresa. R$ 99 só o sistema, R$ 249 com contador.">
   <meta property="og:type" content="website">
   <!-- Ao publicar, troque pelo endereço completo (https://seudominio/assets/previa.jpg): o WhatsApp não aceita caminho relativo -->
   <meta property="og:image" content="assets/previa.jpg">
@@ -175,7 +175,7 @@
     <div class="barra" id="barra">
       <a class="marca" href="#inicio" aria-label="NOUWE, voltar ao início"><img class="so-escuro" src="assets/logo-nouwe.svg" width="326" height="58" alt=""><img class="so-claro" src="assets/logo-nouwe-claro.svg" width="326" height="58" alt=""></a>
       <nav class="topo-nav" aria-label="Seções do site">
-        <a href="#contabilidade">Contabilidade</a><a href="#funcionalidades">Funcionalidades</a><a href="#preco">Preço</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a>
+        <a href="#testar">Testar</a><a href="#contabilidade">Contabilidade</a><a href="#preco">Planos</a><a href="#inteligencia">O sistema</a><a href="#para-quem">Para quem é</a>
       </nav>
       <a class="botao botao-topo" data-zap="Olá! Vi o site da NOUWE e quero saber mais." href="#comecar">Chamar no WhatsApp</a>
     </div>
@@ -191,7 +191,7 @@
   </header>
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menu">
-      <a href="#contabilidade">Contabilidade</a><a href="#funcionalidades">Funcionalidades</a><a href="#preco">Preço</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a><a href="#para-quem">Para quem é</a>
+      <a href="#testar">Testar</a><a href="#contabilidade">Contabilidade</a><a href="#preco">Planos</a><a href="#inteligencia">O sistema</a><a href="#para-quem">Para quem é</a>
       <a class="botao" data-zap="Olá! Vi o site da NOUWE e quero saber mais." href="#comecar">Chamar no WhatsApp</a>
     </nav>
     <svg class="menu-simbolo" aria-hidden="true">
@@ -199,9 +199,7 @@
     </svg>
   </div>
 
-  <a class="zap" id="zap" aria-label="Chamar no WhatsApp" data-zap="Olá! Vi o site da NOUWE e tenho uma dúvida." href="#comecar"><svg class="ico" aria-hidden="true">
-      <use href="#i-conversa" />
-    </svg><span>WhatsApp</span></a>
+  <a class="zap" id="zap" aria-label="Chamar no WhatsApp" data-zap="Olá! Vi o site da NOUWE e tenho uma dúvida." href="#comecar"><svg class="ico" aria-hidden="true"><use href="#i-conversa" /></svg><span>WhatsApp</span></a>
 
   <main id="conteudo">
 
@@ -210,10 +208,20 @@
       <div class="hero-dentro larg">
         <div class="hero-texto">
           <h1><span class="linha"><span>Cuide de seus pacientes.</span></span> <span class="linha"><span>A NOUWE cuida de todo o resto.</span></span></h1>
-          <p class="intro"><strong>O Pix que cai no banco já aparece ligado ao atendimento.</strong> Agenda, pacientes, notas fiscais e financeiro no celular, por <span data-preco>R$ 99</span> por mês. Se quiser, com o nosso contador junto.</p>
-          <div class="acoes"><a class="botao" href="#preco">Ver os planos</a><a class="botao vazado" data-zap="Olá! Vi o site da NOUWE e quero saber mais." href="#comecar">Chamar no WhatsApp</a></div>
+          <p class="intro">Sistema de gestão e contador na mesma empresa, para quem atende em saúde, bem-estar e beleza.</p>
+          <fieldset class="escolha" id="escolha">
+            <legend class="so-leitor">Escolha um plano para ver o que ele traz</legend>
+            <label><input type="radio" name="plano" value="completo" data-zap-hero="Olá! Vi o site da NOUWE e quero saber mais sobre o plano com contador." checked><span>Com contador</span><b><span data-preco-completo>R$ 249</span> <small>por mês</small></b></label>
+            <label><input type="radio" name="plano" value="sistema" data-zap-hero="Olá! Vi o site da NOUWE e quero saber mais sobre o plano só com o sistema."><span>Só o sistema</span><b><span data-preco>R$ 99</span> <small>por mês</small></b></label>
+          </fieldset>
+          <div class="escolha-textos" aria-live="polite">
+            <p class="e-completo">Agenda, notas, Pix e financeiro no aplicativo. Impostos, guias e declarações da sua empresa com o nosso contador.</p>
+            <p class="e-sistema">Agenda, notas e financeiro no aplicativo, com cada Pix ligado ao atendimento. Você continua com o seu contador.</p>
+          </div>
+          <div class="acoes"><a class="botao" id="zap-hero" data-zap="Olá! Vi o site da NOUWE e quero saber mais sobre o plano com contador." href="#comecar">Chamar no WhatsApp</a><a class="botao vazado" href="#testar">Testar o sistema</a></div>
+          <p class="sem-multa">Cancele quando quiser, sem multa.</p>
         </div>
-        <div class="palco" id="palco" role="img" aria-label="Aplicativo NOUWE aberto no celular, com avisos de atendimento agendado, recebimento identificado, nota fiscal emitida, assistente trabalhando e resumo financeiro atualizado. Dados fictícios.">
+        <div class="palco" id="palco" role="img" aria-label="Aplicativo NOUWE no celular. Ao lado, o caminho de um atendimento: o Pix é identificado, a nota fiscal é emitida e o contador cuida dos impostos, das guias e das declarações. Dados fictícios.">
           <div class="palco-3d" aria-hidden="true">
             <div class="fone" id="fone-hero">
               <div class="fone-tela">
@@ -270,22 +278,19 @@
               </div>
             </div>
           </div>
-          <div class="avisos" aria-hidden="true">
-            <div class="aviso a1" data-prof="1.2"><i class="aviso-ic"><svg class="ico">
-                  <use href="#i-agenda" />
-                </svg></i><span><b>Novo atendimento agendado</b>Helena Prado, amanhã às 14:00</span></div>
-            <div class="aviso a2" data-prof=".7" data-evento="recebimento"><i class="aviso-ic"><svg class="ico">
-                  <use href="#i-receber" />
-                </svg></i><span><b>Recebimento identificado</b><em class="pos">+ R$ 250,00</em> por Pix</span></div>
-            <div class="aviso a3" data-prof="1.5" data-evento="nota"><i class="aviso-ic"><svg class="ico">
-                  <use href="#i-nota" />
-                </svg></i><span><b>Nota fiscal emitida</b>NFS-e autorizada</span></div>
-            <div class="aviso a4" data-prof=".9"><i class="aviso-ic"><svg class="ico-simb">
-                  <use href="#simbolo" />
-                </svg></i><span><b>Assistente de IA trabalhando</b><span class="ondas"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></span></span></div>
-            <div class="aviso a5" data-prof="1.3"><span><b>Resumo financeiro atualizado</b><svg class="mini-graf" viewBox="0 0 160 44">
-                  <path pathLength="1" d="M2 38C20 36 26 24 44 26s24 8 40 0 22-14 38-14 22-4 36-10" />
-                </svg></span></div>
+          <div class="caminho" aria-hidden="true">
+            <div class="aviso" data-prof=".7" data-evento="recebimento"><i class="aviso-ic v"><svg class="ico" aria-hidden="true"><use href="#i-receber" /></svg></i><span><b>O Pix caiu</b><em class="pos">+ R$ 250,00</em> da Lara</span></div>
+            <div class="aviso" data-prof=".9" data-evento="nota"><i class="aviso-ic"><svg class="ico" aria-hidden="true"><use href="#i-nota" /></svg></i><span><b>A nota saiu</b>NFS-e autorizada</span></div>
+            <div class="quem-cuida">
+              <div class="cuida-nosso">
+                <b>O resto é com o nosso contador</b>
+                <ul><li><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg>Impostos</li><li><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg>Guias do mês</li><li><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg>Declarações</li></ul>
+              </div>
+              <div class="cuida-seu">
+                <b>O resto segue com o seu contador</b>
+                <ul><li>Impostos</li><li>Guias do mês</li><li>Declarações</li></ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -340,7 +345,46 @@
               <circle class="sol-ponto" cx="979" cy="171" r="97" />
             </g>
           </svg>
-          <p class="solucao-texto">A NOUWE reúne tudo isso em um só lugar e faz a operação andar por você.</p>
+          <p class="solucao-texto">A NOUWE reúne tudo isso em um só lugar. E o contador pode vir junto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. TESTE: a pessoa mexe no aplicativo e fecha um dia de exemplo ====== -->
+    <section class="faixa testar" id="testar" aria-labelledby="t-testar">
+      <div class="larg testar-grade" id="teste">
+        <div class="testar-texto">
+          <h2 id="t-testar">Feche o dia em três toques. Pode testar.</h2>
+          <p class="intro">Este é um dia de exemplo na NOUWE. Toque nos botões do celular, sem cadastro.</p>
+        </div>
+        <div class="testar-fone">
+          <div class="fone"><div class="fone-tela">
+            <div class="app-topo"><b>Clínica Demonstração</b><svg class="ico" aria-hidden="true"><use href="#i-conta" /></svg></div>
+            <div class="app-corpo">
+              <p class="app-oi">Falta pouco, Marina</p>
+              <p class="app-sub">A NOUWE deixou tudo pronto. Só falta o seu toque.</p>
+              <ol class="toques">
+                <li data-toque="lembrete"><i class="app-ic"><svg class="ico" aria-hidden="true"><use href="#i-conversa" /></svg></i><span><b>Beatriz, amanhã às 15:00</b><small data-feito="Lembrete enviado">O lembrete já está escrito</small></span><button type="button">Enviar</button></li>
+                <li data-toque="pix"><i class="app-ic verde"><svg class="ico" aria-hidden="true"><use href="#i-receber" /></svg></i><span><b>Pix de R$ 250,00</b><small data-feito="Ligado à sessão da Lara">Parece ser da Lara, 14:00</small></span><button type="button">Confirmar</button></li>
+                <li data-toque="nota"><i class="app-ic"><svg class="ico" aria-hidden="true"><use href="#i-nota" /></svg></i><span><b>Nota da Lara, R$ 250,00</b><small data-feito="Nota autorizada">Os dados já estão preenchidos</small></span><button type="button">Emitir</button></li>
+              </ol>
+            </div>
+            <div class="teste-fim" id="teste-fim" hidden>
+              <i><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg></i>
+              <p class="app-oi">Dia fechado</p>
+              <p class="app-sub">Nada mais espera por você hoje.</p>
+              <div class="teste-contador"><b>E os impostos do mês?</b><span>No plano com contador, a nossa equipe cuida.</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="placar">
+          <dl>
+            <div data-placar="lembrete"><dt>Lembretes de amanhã enviados</dt><dd><span data-t="conf">3</span> de 4</dd></div>
+            <div data-placar="pix"><dt>Recebido hoje</dt><dd data-t="rec">R$ 400,00</dd></div>
+            <div data-placar="nota"><dt>Notas emitidas hoje</dt><dd data-t="nota">2</dd></div>
+          </dl>
+          <p class="placar-frase" id="placar-frase" aria-live="polite">Faltam 3 toques para fechar o dia.</p>
+          <div class="acoes"><a class="botao" data-zap="Olá! Testei o sistema no site e quero ver a NOUWE funcionando para o meu trabalho." href="#comecar">Quero ver com o meu trabalho</a><button type="button" class="botao vazado" id="de-novo" hidden>Testar de novo</button></div>
         </div>
       </div>
     </section>
@@ -349,46 +393,163 @@
     <section class="faixa contab" id="contabilidade" aria-labelledby="t-contab">
       <div class="larg">
         <div class="cabeca-dupla">
-          <h2 id="t-contab">O contador pode vir junto.</h2>
-          <p class="intro">Somos uma empresa de contabilidade. No plano com contador, quem faz o sistema que organiza o seu dia também cuida dos impostos da sua empresa.</p>
+          <h2 id="t-contab">Do atendimento ao imposto, na mesma empresa.</h2>
+          <p class="intro">Somos uma empresa de contabilidade com sistema próprio. O aplicativo organiza o seu dia, e o nosso contador cuida dos impostos da sua empresa.</p>
         </div>
-        <ol class="passos" id="passos">
-          <li><i class="passo-ic"><svg class="ico" aria-hidden="true">
-                <use href="#i-agenda" />
-              </svg></i>
-            <h3>Você atende</h3>
-            <p>O horário sai da agenda já com a ficha do paciente.</p>
-          </li>
-          <li><i class="passo-ic"><svg class="ico" aria-hidden="true">
-                <use href="#i-receber" />
-              </svg></i>
-            <h3>O Pix é identificado</h3>
-            <p>O recebimento do banco aparece ligado ao atendimento.</p>
-          </li>
-          <li><i class="passo-ic"><svg class="ico" aria-hidden="true">
-                <use href="#i-nota" />
-              </svg></i>
-            <h3>Você emite a nota</h3>
-            <p>Confere os dados e toca em emitir, direto do celular.</p>
-          </li>
-          <li class="passo-contador"><svg class="passo-simb" viewBox="76 74 1000 658" aria-hidden="true">
-              <use href="#simbolo" x="76" y="74" width="1000" height="658" />
-            </svg>
-            <h3>Nosso contador faz a parte dele</h3>
-            <p>Impostos, guias e declarações mensais da sua empresa ficam com a nossa equipe de contabilidade.</p>
-          </li>
-        </ol>
+        <div class="percurso" id="percurso">
+          <div class="lado-sistema">
+            <h3>Você, no sistema</h3>
+            <ol id="passos">
+              <li><i class="passo-ic"><svg class="ico" aria-hidden="true"><use href="#i-agenda" /></svg></i>
+                <h4>Atende a Lara às 14:00</h4>
+                <p>O horário já vem com a ficha dela.</p>
+              </li>
+              <li><i class="passo-ic"><svg class="ico" aria-hidden="true"><use href="#i-receber" /></svg></i>
+                <h4>Recebe o Pix de R$ 250,00</h4>
+                <p>O valor aparece ligado ao atendimento.</p>
+              </li>
+              <li><i class="passo-ic"><svg class="ico" aria-hidden="true"><use href="#i-nota" /></svg></i>
+                <h4>Emite a nota</h4>
+                <p>Confere os dados e toca em emitir.</p>
+              </li>
+              <li><i class="passo-ic"><svg class="ico" aria-hidden="true"><use href="#i-analytics" /></svg></i>
+                <h4>Vê o resultado do mês</h4>
+                <p>Receitas, despesas e o que falta receber.</p>
+              </li>
+            </ol>
+          </div>
+          <span class="percurso-no" aria-hidden="true"><svg><use href="#simbolo" /></svg></span>
+          <div class="lado-contador">
+            <h3>O nosso contador, na sua empresa</h3>
+            <ul>
+              <li><b>Impostos</b><span>A nossa equipe cuida dos impostos da sua empresa.</span></li>
+              <li><b>Guias</b><span>Preparamos as guias de cada mês.</span></li>
+              <li><b>Declarações</b><span>Fazemos as declarações mensais.</span></li>
+            </ul>
+            <!-- Preenchido pelo script.js com contador e crc de EMPRESA -->
+            <p class="contador-dados" id="contador-dados" hidden></p>
+          </div>
+        </div>
+        <p class="percurso-nota">Já tem um contador e quer continuar com ele? <a href="#preco">Contrate só o sistema, por <span data-preco>R$ 99</span> por mês</a></p>
       </div>
     </section>
 
-    <!-- 5. A SECRETÁRIA: PLATAFORMA CONECTADA ============================ -->
-    <section class="faixa plataforma" id="plataforma" aria-labelledby="t-plataforma">
-      <div class="larg cabeca-dupla">
-        <h2 id="t-plataforma">Enquanto você atende, a NOUWE mantém tudo funcionando.</h2>
-        <p class="intro">A plataforma liga as áreas da sua operação e usa agentes de inteligência artificial para ajudar a executar as tarefas. O que acontece em uma ponta já aparece na outra.</p>
+    <!-- 4C. A CONTA: a pessoa põe o que paga hoje ============================ -->
+    <section class="faixa conta" id="conta" aria-labelledby="t-conta">
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-conta">Contador de um lado, sistema do outro. Quanto isso custa?</h2>
+          <p class="intro">Arraste para os seus valores e compare com uma empresa só.</p>
+        </div>
+        <div class="conta-grade">
+          <div class="reguas">
+            <label class="regua"><span>O que você paga de contador por mês</span><output data-regua="contador">R$ 350</output><input type="range" id="r-contador" min="0" max="1000" step="10" value="350"></label>
+            <label class="regua"><span>O que você paga de sistema ou aplicativos</span><output data-regua="sistema">R$ 100</output><input type="range" id="r-sistema" min="0" max="500" step="10" value="100"></label>
+            <label class="regua"><span>Horas por semana com planilha, cobrança e notas</span><output data-regua="horas">3 horas</output><input type="range" id="r-horas" min="0" max="15" step="1" value="3"></label>
+            <p>Começa com valores de exemplo.</p>
+          </div>
+          <div class="resultado">
+            <div class="barra-conta hoje"><span>Hoje, separado</span><b id="conta-hoje">R$ 450</b><i><u id="b-hoje"></u></i></div>
+            <div class="barra-conta nossa"><span>NOUWE com contador</span><b data-preco-completo>R$ 249</b><i><u id="b-nossa"></u></i></div>
+            <p class="conta-frase" id="conta-frase" aria-live="polite">São R$ 201 a menos por mês.</p>
+            <p class="conta-sub" id="conta-sub">Em um ano, R$ 2.412. E a parte administrativa toma 156 horas do seu ano.</p>
+            <a class="botao" id="zap-conta" data-zap="Olá! Hoje pago R$ 350 de contador e R$ 100 de sistema por mês. O que muda com a NOUWE?" href="#comecar">Mandar a minha conta no WhatsApp</a>
+            <small>Compara só os preços. Confira o que o seu contrato atual inclui.</small>
+          </div>
+        </div>
       </div>
-      <div class="hub larg" id="hub">
-        <svg class="hub-linhas" id="hub-linhas" aria-hidden="true"></svg>
+    </section>
+
+    <!-- 4D. A MUDANÇA ====================================================== -->
+    <section class="faixa mudanca" id="mudanca" aria-labelledby="t-mudanca">
+      <div class="larg mudanca-grade">
+        <div>
+          <h2 id="t-mudanca">Trocar não é recomeçar do zero.</h2>
+          <ol class="mudanca-passos">
+            <li><h3>Você vê funcionando</h3><p>Chame no WhatsApp e conte o que usa hoje. A gente mostra o sistema antes de você contratar.</p></li>
+            <li><h3>A nossa equipe traz os seus clientes</h3><p>Eles saem do sistema ou da planilha que você usa hoje e entram na NOUWE.</p></li>
+            <li><h3>Você atende sem ficar preso</h3><p>Não serviu? Cancele quando quiser, sem multa.</p></li>
+          </ol>
+          <div class="acoes"><a class="botao" data-zap="Olá! Quero ver a NOUWE funcionando e entender como vocês trazem os meus clientes." href="#comecar">Pedir uma demonstração</a></div>
+        </div>
+        <div class="mudanca-cena" id="mudanca-cena" role="img" aria-label="Clientes passando de uma planilha para a lista de pacientes da NOUWE. Nomes fictícios.">
+          <div class="planilha" aria-hidden="true"><b>Lista de clientes</b><p><span>Ana Ribeiro</span><span>Quinta, 09:00</span></p><p><span>Bruno Sales</span><span>Sexta, 11:00</span></p><p><span>Carla Nunes</span><span>Sexta, 16:30</span></p><p><span>Diego Prates</span><span>Segunda, 10:00</span></p></div>
+          <svg class="mudanca-seta" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6v44M14 36l16 16 16-16" /></svg>
+          <div class="fichas" aria-hidden="true"><b><svg class="ico-simb"><use href="#simbolo" /></svg>Pacientes</b><p><i>AR</i><span>Ana Ribeiro<small>Próximo: quinta, 09:00</small></span><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg></p><p><i>BS</i><span>Bruno Sales<small>Próximo: sexta, 11:00</small></span><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg></p><p><i>CN</i><span>Carla Nunes<small>Próximo: sexta, 16:30</small></span><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg></p><p><i>DP</i><span>Diego Prates<small>Próximo: segunda, 10:00</small></span><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRA: só aparece com cnpj ou contador preenchidos em EMPRESA, no script.js -->
+    <section class="faixa confira" id="confira" aria-labelledby="t-confira" hidden>
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-confira">Confira a gente antes de chamar.</h2>
+          <p class="intro">Consulte a empresa e o contador nos registros oficiais, antes de deixar o seu contato.</p>
+        </div>
+        <div class="confira-grade">
+          <div class="registro" id="registro-cnpj" hidden>
+            <h3>A empresa</h3>
+            <p class="registro-num"></p><p class="registro-det"></p>
+            <a class="botao vazado" aria-label="Consultar na Receita Federal" target="_blank" rel="noopener" href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp">Consultar na Receita</a>
+          </div>
+          <div class="registro registro-contador" id="registro-crc" hidden>
+            <h3>O contador responsável</h3>
+            <p class="registro-num"></p><p class="registro-det"></p>
+            <a class="botao" aria-label="Consultar no Conselho Federal de Contabilidade" target="_blank" rel="noopener" href="https://www3.cfc.org.br/SPW/ConsultaNacionalCFC/cfc">Consultar no conselho</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANOS: os valores vêm de PRECO, no script.js ================== -->
+    <section class="faixa preco" id="preco" aria-labelledby="t-preco">
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-preco">Só o sistema, ou com o contador junto.</h2>
+          <p class="intro">Os dois planos trazem o sistema completo. O que muda é quem cuida dos impostos da sua empresa.</p>
+        </div>
+        <table class="tabela" id="planos">
+          <caption class="so-leitor">O que vem em cada plano da NOUWE</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plano-nome">NOUWE</span><span class="plano-para">Só o sistema</span>
+                <span class="valor"><span data-preco>R$ 99</span> <small>por mês</small></span>
+                <a class="botao vazado" aria-label="Contratar só o sistema" data-plano data-zap="Olá! Quero contratar o plano NOUWE, só o sistema." href="#comecar">Contratar<span>&nbsp;o sistema</span></a>
+              </th>
+              <th scope="col" class="col-com"><span class="plano-nome">NOUWE + Contabilidade</span><span class="plano-para">Sistema e contador</span>
+                <span class="valor"><span data-preco-completo>R$ 249</span> <small>por mês</small></span>
+                <a class="botao" aria-label="Contratar com contador" data-plano data-zap="Olá! Quero contratar o plano NOUWE + Contabilidade." href="#comecar">Contratar<span>&nbsp;com contador</span></a>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr><th scope="row">Agenda e ficha dos pacientes</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Lembretes e confirmações já escritos</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Emissão de notas de serviço</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Pix e recebimentos identificados</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Contas a pagar, a receber e resultado</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Celular e computador</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Os seus clientes trazidos pela nossa equipe</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr><th scope="row">Cancelar quando quiser, sem multa</th><td><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td><td class="col-com"><svg class="ico" aria-hidden="true"><use href="#i-certo" /></svg><span class="so-leitor">Incluído</span></td></tr>
+              <tr class="difere"><th scope="row">Impostos da sua empresa</th><td>Com o seu contador</td><td class="col-com">Com o nosso contador</td></tr>
+              <tr class="difere"><th scope="row">Guias e declarações mensais</th><td>Com o seu contador</td><td class="col-com">Com o nosso contador</td></tr>
+              <tr class="difere"><th scope="row">Cobrança</th><td>Só a do sistema</td><td class="col-com">Uma só para os dois</td></tr>
+          </tbody>
+        </table>
+        <div class="planos-duvida"><p>Ainda em dúvida? Veja o sistema funcionando antes de contratar.</p><a class="botao vazado" data-zap="Olá! Quero uma demonstração da NOUWE antes de contratar." href="#comecar">Pedir uma demonstração</a></div>
+      </div>
+    </section>
+
+    <!-- 6. A NOUWE TRABALHANDO ============================================ -->
+    <section class="faixa ia" id="inteligencia" aria-labelledby="t-ia">
+      <div class="larg">
+        <div class="cabeca-dupla">
+          <h2 id="t-ia">Enquanto você atende, a NOUWE mantém tudo funcionando.</h2>
+          <p class="intro">A inteligência artificial liga cada atendimento ao financeiro, encontra de quem é cada Pix e separa o que precisa de você. Ela não movimenta o seu dinheiro, e a nota só sai quando você toca em emitir.</p>
+        </div>
+        <div class="trabalho">
         <figure class="nucleo" id="nucleo">
           <img class="so-claro" src="assets/atendimento-dia.webp" width="1040" height="1480" loading="lazy" alt="Fisioterapeuta atendendo um paciente em uma clínica iluminada pelo sol">
           <img class="so-escuro" src="assets/atendimento-noite.webp" width="1040" height="1480" loading="lazy" alt="Fisioterapeuta atendendo um paciente em uma clínica à noite">
@@ -397,66 +558,61 @@
                 <use href="#i-agenda" />
               </svg></i><span><b>Retorno marcado</b><em>Lara Nogueira, 04/01 às 10:00</em></span></div>
         </figure>
-        <div class="hub-cartoes" id="hub-cartoes">
-          <div class="hub-lado">
-            <article class="modulo ilumina" data-modulo="agenda">
-              <div class="m m-agenda" aria-hidden="true"><span><i>09:00</i><u style="width:62%"></u></span><span><i>10:00</i><u style="width:44%"></u></span><span class="novo"><i>11:00</i><u style="width:74%"></u></span></div>
-              <h3><svg class="ico">
+        <div class="console" id="console">
+          <div class="console-topo"><svg class="console-simb" viewBox="76 74 1000 658" aria-hidden="true">
+              <use href="#simbolo" x="76" y="74" width="1000" height="658" />
+            </svg><b>NOUWE AI</b><span class="console-estado" id="console-estado">Tudo em dia</span></div>
+          <ol class="tarefas" id="tarefas">
+            <li><span class="t-fonte"><svg class="ico">
                   <use href="#i-agenda" />
-                </svg>Agenda inteligente</h3>
-              <p>Atendimentos, horários, compromissos e informações dos pacientes organizados no mesmo dia.</p>
-            </article>
-            <article class="modulo ilumina" data-modulo="conversa">
-              <div class="m m-conversa" aria-hidden="true"><span class="pontos"><u></u><u></u><u></u></span><span class="balao">Olá, Beatriz! Posso confirmar seu horário amanhã, às 15:00?</span></div>
-              <h3><svg class="ico">
+                </svg>Agenda</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Atendimento organizado</b>
+                <p>Horário marcado e ficha do paciente ligada à agenda.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
                   <use href="#i-conversa" />
-                </svg>Comunicação automatizada</h3>
-              <p>Lembretes e confirmações já escritos e ligados ao atendimento.</p>
-            </article>
-            <article class="modulo ilumina" data-modulo="nota">
-              <div class="m m-nota" aria-hidden="true"><span class="folha"><u></u><u></u><u></u></span><span class="carimbo"><svg class="ico">
-                    <use href="#i-certo" />
-                  </svg>Autorizada</span></div>
-              <h3><svg class="ico">
-                  <use href="#i-nota" />
-                </svg>Emissão de notas fiscais</h3>
-              <p>Emita e organize suas notas de serviço direto do celular.</p>
-            </article>
-          </div>
-          <div class="hub-lado">
-            <article class="modulo ilumina" data-modulo="banco">
-              <div class="m m-banco" aria-hidden="true"><span>Extrato<u></u><u></u></span><svg viewBox="0 0 80 60">
-                  <path pathLength="1" d="M0 26h22l36 18h22" />
-                  <path pathLength="1" d="M0 44h22l36-18h22" />
-                </svg><span>Agenda<u></u><u></u></span></div>
-              <h3><svg class="ico">
+                </svg>Mensagens</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Lembrete escrito</b>
+                <p>Confirmação da Beatriz para amanhã, às 15:00.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
                   <use href="#i-banco" />
-                </svg>Integração bancária</h3>
-              <p>Conexão com o seu banco para identificar e organizar as movimentações.</p>
-            </article>
-            <article class="modulo ilumina" data-modulo="financeiro">
-              <div class="m m-fin" aria-hidden="true"><i style="--h:46%"></i><i class="b" style="--h:30%"></i><i style="--h:62%"></i><i class="b" style="--h:38%"></i><i style="--h:80%"></i><i class="b" style="--h:34%"></i><i style="--h:96%"></i><i class="b" style="--h:42%"></i></div>
-              <h3><svg class="ico">
-                  <use href="#i-dinheiro" />
-                </svg>Gestão financeira</h3>
-              <p>Receitas, despesas, contas a receber, contas a pagar e o resultado do período.</p>
-            </article>
-            <article class="modulo ilumina" data-modulo="ia">
-              <div class="m m-ia" aria-hidden="true"><svg viewBox="76 74 1000 658">
-                  <g fill="none" stroke-width="95" stroke-linecap="round">
-                    <path class="base" d="M177 628V342A182 182 0 0 1 481 207L803 499M377 351 684 636A177 177 0 0 0 979 505V171" />
-                    <path class="vivo" pathLength="1" d="M177 628V342A182 182 0 0 1 481 207L803 499" />
-                    <path class="vivo" pathLength="1" d="M377 351 684 636A177 177 0 0 0 979 505V171" />
-                  </g>
-                  <circle cx="180" cy="628" r="104" />
-                  <circle cx="979" cy="171" r="97" />
-                </svg></div>
-              <h3><svg class="ico-simb">
-                  <use href="#simbolo" />
-                </svg>Inteligência artificial</h3>
-              <p>Agentes que auxiliam na execução e ligam uma etapa à outra, para você intervir menos.</p>
-            </article>
-          </div>
+                </svg>Banco</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Movimentação bancária identificada</b>
+                <p>Pix de R$ 250,00 relacionado ao atendimento das 14:00.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-alerta" />
+                </svg>Pendências</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Pendências sinalizadas</b>
+                <p>1 conta a receber em atraso, separada para você ver.</p>
+              </div>
+            </li>
+            <li><span class="t-fonte"><svg class="ico">
+                  <use href="#i-analytics" />
+                </svg>Resultados</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
+                  <use href="#i-certo" />
+                </svg></i>
+              <div><b>Resumo gerencial preparado</b>
+                <p>Receitas, despesas e resultado do período reunidos.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="console-pe"><span>Simulação ilustrativa</span><button type="button" id="repetir"><svg class="ico">
+                <use href="#i-repetir" />
+              </svg>Ver de novo</button></div>
+        </div>
         </div>
         <p class="hub-nota">Foto ilustrativa criada com inteligência artificial.</p>
       </div>
@@ -668,71 +824,12 @@
       </div>
     </section>
 
-    <!-- 6B. PREÇO: os valores vêm de PRECO, no script.js ================== -->
-    <section class="faixa preco" id="preco" aria-labelledby="t-preco">
-      <div class="larg">
-        <h2 id="t-preco"><span class="frase">Só o sistema.</span> <span class="frase">Ou o sistema com contador.</span></h2>
-        <div class="planos" id="planos">
-          <article class="plano">
-            <h3>NOUWE</h3>
-            <p class="plano-para">Para quem quer o sistema e continua com o contador que já tem.</p>
-            <p class="valor"><span data-preco>R$ 99</span> <small>por mês</small></p>
-            <ul>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Agenda e ficha dos pacientes</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Lembretes e confirmações já escritos</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Emissão de notas de serviço</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Recebimentos do banco identificados</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Contas a pagar, a receber e resultado</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>No celular e no computador</li>
-            </ul>
-            <a class="botao vazado" data-plano data-zap="Olá! Quero contratar o plano NOUWE." href="#comecar">Contratar a NOUWE</a>
-          </article>
-          <article class="plano completo">
-            <h3>NOUWE + Contabilidade</h3>
-            <p class="plano-para">Para quem quer o sistema e o contador na mesma empresa.</p>
-            <p class="valor" id="preco-completo">R$ 249 <small>por mês</small></p>
-            <ul>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Tudo do plano NOUWE</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Impostos da sua empresa</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Guias e declarações mensais</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Contador da nossa própria equipe</li>
-              <li><svg class="ico" aria-hidden="true">
-                  <use href="#i-certo" />
-                </svg>Sistema e contabilidade em uma cobrança só</li>
-            </ul>
-            <a class="botao" data-plano data-zap="Olá! Quero contratar o plano NOUWE + Contabilidade." href="#comecar">Contratar com contabilidade</a>
-          </article>
-        </div>
-        <p class="planos-duvida">Em dúvida entre os dois? <a data-zap="Olá! Estou em dúvida entre os dois planos da NOUWE." href="#comecar">Pergunte no WhatsApp</a></p>
-      </div>
-    </section>
-
     <!-- 7. FINANCEIRO ==================================================== -->
     <section class="faixa financeiro" id="financeiro" aria-labelledby="t-fin">
       <div class="larg">
         <div class="cabeca-dupla">
           <h2 id="t-fin">Você sabe quanto ganha. Sabe quanto gasta. E sabe onde está chegando.</h2>
-          <p class="intro">A NOUWE organiza suas informações financeiras e transforma movimentações em informações gerenciais claras para você tomar decisões com mais segurança.</p>
+          <p class="intro">Entradas, saídas e o que ainda vai cair na conta, sem planilha. Troque o mês e veja os números mudarem.</p>
         </div>
         <div class="painel" id="painel">
           <div class="painel-topo">
@@ -777,188 +874,7 @@
                 </div>
               </dl>
             </div>
-            <div class="q conta">
-              <div class="q-cab">
-                <h4>Contas a receber</h4><strong data-n="ar">R$ 1.230,00</strong>
-              </div><i class="fatias" data-fatias="ar"><u></u><u></u><u></u></i>
-              <dl>
-                <div>
-                  <dt>Atrasadas</dt>
-                  <dd class="neg" data-n="ar0">R$ 180,00</dd>
-                </div>
-                <div>
-                  <dt>Próximos 7 dias</dt>
-                  <dd data-n="ar1">R$ 1.050,00</dd>
-                </div>
-                <div>
-                  <dt>Depois</dt>
-                  <dd data-n="ar2">R$ 0,00</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="q conta">
-              <div class="q-cab">
-                <h4>Contas a pagar</h4><strong data-n="ap">R$ 3.940,00</strong>
-              </div><i class="fatias" data-fatias="ap"><u></u><u></u><u></u></i>
-              <dl>
-                <div>
-                  <dt>Atrasadas</dt>
-                  <dd class="neg" data-n="ap0">R$ 310,00</dd>
-                </div>
-                <div>
-                  <dt>Próximos 7 dias</dt>
-                  <dd data-n="ap1">R$ 2.400,00</dd>
-                </div>
-                <div>
-                  <dt>Depois</dt>
-                  <dd data-n="ap2">R$ 1.230,00</dd>
-                </div>
-              </dl>
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7B. NO COMPUTADOR: celular e computador mostram o mesmo dia ======= -->
-    <section class="faixa duas" id="mesa" aria-labelledby="t-mesa">
-      <div class="larg duas-grade">
-        <div class="duas-texto">
-          <h2 id="t-mesa">No computador, a mesma clareza</h2>
-          <p class="intro">Saldo, próximos vencimentos e o que precisa de atenção aparecem juntos, na tela grande do consultório.</p>
-          <p class="duas-dica">Toque em um atendimento no celular e veja o computador mudar junto. Dados fictícios.</p>
-        </div>
-        <div class="duas-palco" id="duas">
-          <div class="monitor-todo" aria-hidden="true">
-            <div class="monitor">
-              <div class="monitor-tela">
-                <div class="desk">
-                  <div class="desk-lado"><svg class="ico-simb">
-                      <use href="#simbolo" />
-                    </svg><span class="on"><svg class="ico">
-                        <use href="#i-inicio" />
-                      </svg>Início</span><span><svg class="ico">
-                        <use href="#i-agenda" />
-                      </svg>Agenda</span><span><svg class="ico">
-                        <use href="#i-pessoas" />
-                      </svg>Pacientes</span><span><svg class="ico">
-                        <use href="#i-dinheiro" />
-                      </svg>Financeiro</span><span><svg class="ico">
-                        <use href="#i-nota" />
-                      </svg>Notas</span><span><svg class="ico">
-                        <use href="#i-analytics" />
-                      </svg>Analytics</span></div>
-                  <div class="desk-corpo">
-                    <p class="desk-oi">Boa tarde, Marina</p>
-                    <div class="desk-nums">
-                      <div id="duas-saldo"><small>Saldo das contas</small><b data-d="saldo">R$ 20.500,00</b></div>
-                      <div><small>Recebido hoje</small><b class="pos" data-d="hoje">R$ 400,00</b></div>
-                      <div><small>A receber hoje</small><b data-d="falta">R$ 650,00</b></div>
-                    </div>
-                    <div class="desk-duplo">
-                      <div class="desk-graf"><small>Recebido ao longo do dia</small>
-                        <div><svg viewBox="0 0 300 100" preserveAspectRatio="none">
-                            <path class="area" id="dia-area" />
-                            <path class="tr" id="dia-linha" />
-                          </svg><i id="dia-ponto"></i></div>
-                        <p><span>08:30</span><span>10:00</span><span>14:00</span><span>16:30</span><span>18:00</span></p>
-                      </div>
-                      <div class="desk-dia"><small>Atendimentos de hoje</small>
-                        <p><b>08:30</b><span>Beatriz Antunes</span><em class="selo v">Recebido</em></p>
-                        <p><b>10:00</b><span>Caio Figueira</span><em class="selo v">Recebido</em></p>
-                        <p data-pc="0"><b>14:00</b><span>Lara Nogueira</span><em class="selo r">A receber</em></p>
-                        <p data-pc="1"><b>16:30</b><span>Helena Prado</span><em class="selo r">A receber</em></p>
-                        <p data-pc="2"><b>18:00</b><span>Rafael Monteiro</span><em class="selo r">A receber</em></p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div><i class="monitor-pe"></i>
-          </div>
-          <div class="fone">
-            <div class="fone-tela">
-              <div class="app-topo"><b>Clínica Demonstração</b><svg class="ico" aria-hidden="true">
-                  <use href="#i-conta" />
-                </svg></div>
-              <div class="duas-app">
-                <div class="duas-cel-saldo"><small>Saldo das contas</small><strong data-d="saldo">R$ 20.500,00</strong></div>
-                <p>Hoje</p><button type="button" data-rec="0" aria-pressed="false" aria-label="Marcar Lara Nogueira, 14:00, R$ 250,00, como recebido"><span><b>Lara Nogueira</b><small>14:00, R$ 250,00</small></span><i><svg class="ico">
-                      <use href="#i-certo" />
-                    </svg></i></button><button type="button" data-rec="1" aria-pressed="false" aria-label="Marcar Helena Prado, 16:30, R$ 200,00, como recebido"><span><b>Helena Prado</b><small>16:30, R$ 200,00</small></span><i><svg class="ico">
-                      <use href="#i-certo" />
-                    </svg></i></button><button type="button" data-rec="2" aria-pressed="false" aria-label="Marcar Rafael Monteiro, 18:00, R$ 200,00, como recebido"><span><b>Rafael Monteiro</b><small>18:00, R$ 200,00</small></span><i><svg class="ico">
-                      <use href="#i-certo" />
-                    </svg></i></button>
-              </div>
-            </div>
-          </div>
-          <span class="duas-voo" id="duas-voo" aria-hidden="true"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. INTELIGÊNCIA ARTIFICIAL ======================================= -->
-    <section class="faixa ia" id="inteligencia" aria-labelledby="t-ia">
-      <div class="larg">
-        <div class="cabeca-dupla">
-          <h2 id="t-ia">Não é só inteligência artificial. É inteligência que coloca as coisas em movimento.</h2>
-          <p class="intro">Agentes inteligentes ligam cada atendimento ao financeiro, relacionam os recebimentos do banco e separam as pendências para você ver. Na nota fiscal, você confere os dados e toca em emitir.</p>
-        </div>
-        <div class="console" id="console">
-          <div class="console-topo"><svg class="console-simb" viewBox="76 74 1000 658" aria-hidden="true">
-              <use href="#simbolo" x="76" y="74" width="1000" height="658" />
-            </svg><b>NOUWE AI</b><span class="console-estado" id="console-estado">Tudo em dia</span></div>
-          <ol class="tarefas" id="tarefas">
-            <li><span class="t-fonte"><svg class="ico">
-                  <use href="#i-agenda" />
-                </svg>Agenda</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
-                  <use href="#i-certo" />
-                </svg></i>
-              <div><b>Atendimento organizado</b>
-                <p>Horário marcado e ficha do paciente ligada à agenda.</p>
-              </div>
-            </li>
-            <li><span class="t-fonte"><svg class="ico">
-                  <use href="#i-dinheiro" />
-                </svg>Financeiro</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
-                  <use href="#i-certo" />
-                </svg></i>
-              <div><b>Informações financeiras atualizadas</b>
-                <p>O valor do atendimento entrou em contas a receber.</p>
-              </div>
-            </li>
-            <li><span class="t-fonte"><svg class="ico">
-                  <use href="#i-banco" />
-                </svg>Banco</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
-                  <use href="#i-certo" />
-                </svg></i>
-              <div><b>Movimentação bancária identificada</b>
-                <p>Pix de R$ 250,00 relacionado ao atendimento das 14:00.</p>
-              </div>
-            </li>
-            <li><span class="t-fonte"><svg class="ico">
-                  <use href="#i-alerta" />
-                </svg>Pendências</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
-                  <use href="#i-certo" />
-                </svg></i>
-              <div><b>Pendências sinalizadas</b>
-                <p>1 conta a receber em atraso, separada para você ver.</p>
-              </div>
-            </li>
-            <li><span class="t-fonte"><svg class="ico">
-                  <use href="#i-analytics" />
-                </svg>Resultados</span><span class="t-fio" aria-hidden="true"><u></u><i></i></span><i class="t-marca" aria-hidden="true"><svg class="ico">
-                  <use href="#i-certo" />
-                </svg></i>
-              <div><b>Resumo gerencial preparado</b>
-                <p>Receitas, despesas e resultado do período reunidos.</p>
-              </div>
-            </li>
-          </ol>
-          <div class="console-pe"><span>Simulação ilustrativa</span><button type="button" id="repetir"><svg class="ico">
-                <use href="#i-repetir" />
-              </svg>Ver de novo</button></div>
         </div>
       </div>
     </section>
@@ -1029,57 +945,34 @@
       </div>
     </section>
 
-    <!-- 10. UMA NOVA FORMA DE TRABALHAR ================================== -->
-    <section class="faixa rotina" aria-labelledby="t-rotina">
-      <div class="larg">
-        <h2 id="t-rotina">Uma nova forma de trabalhar</h2>
-        <div class="rotina-grade" id="rotina">
-          <div class="rotina-lado sem"><svg class="fios-cel" viewBox="0 0 56 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M28 0C4 40 52 70 14 120S48 190 20 240 28 290 28 300" />
-              <path class="luz" pathLength="1" d="M28 0C4 40 52 70 14 120S48 190 20 240 28 290 28 300" />
-              <path d="M10 0C50 36 2 84 44 130S6 200 38 246 28 290 28 300" />
-              <path class="luz" pathLength="1" d="M10 0C50 36 2 84 44 130S6 200 38 246 28 290 28 300" />
-              <path d="M46 0C10 50 40 90 8 140S52 210 16 252 28 290 28 300" />
-              <path class="luz" pathLength="1" d="M46 0C10 50 40 90 8 140S52 210 16 252 28 290 28 300" />
-              <path d="M20 0C54 60 10 100 50 150S10 220 42 256 28 290 28 300" />
-              <path class="luz" pathLength="1" d="M20 0C54 60 10 100 50 150S10 220 42 256 28 290 28 300" />
-              <path d="M38 0C0 44 56 110 22 160S34 226 12 262 28 290 28 300" />
-              <path class="luz" pathLength="1" d="M38 0C0 44 56 110 22 160S34 226 12 262 28 290 28 300" />
-            </svg>
-            <h3>Sem uma gestão integrada</h3>
-            <ul>
-              <li>Processos manuais</li>
-              <li>Informações espalhadas</li>
-              <li>Controles financeiros separados</li>
-              <li>Tempo perdido com tarefas administrativas</li>
-              <li>Sistema de um lado, contador do outro</li>
-            </ul>
-          </div>
-          <div class="rotina-meio" aria-hidden="true"><svg viewBox="0 0 600 420" preserveAspectRatio="none" id="fios"></svg><span class="rotina-no"><svg>
-                <use href="#simbolo" />
-              </svg></span></div>
-          <div class="rotina-lado com">
-            <h3>Com a NOUWE</h3>
-            <ul>
-              <li>Processos centralizados</li>
-              <li>Informações organizadas</li>
-              <li>Automação de tarefas</li>
-              <li>Gestão financeira integrada</li>
-              <li>Contador na mesma empresa, se você quiser</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 10B. PERGUNTAS: as respostas ficam em PERGUNTAS, no script.js ====== -->
     <section class="faixa perguntas" id="perguntas" aria-labelledby="t-perguntas">
       <div class="larg perguntas-grade">
         <h2 id="t-perguntas">Antes de decidir</h2>
         <div id="lista-perguntas">
           <details open>
+            <summary>Posso ver o sistema antes de contratar?</summary>
+            <p>Sim. Chame no WhatsApp, e a nossa equipe mostra o sistema funcionando.</p>
+          </details>
+          <details>
+            <summary>Quem passa os meus clientes para a NOUWE?</summary>
+            <p>A nossa equipe traz os seus clientes do sistema que você usa hoje.</p>
+          </details>
+          <details>
+            <summary>Tem fidelidade ou multa?</summary>
+            <p>Não. Você cancela quando quiser, sem multa.</p>
+          </details>
+          <details>
+            <summary>A inteligência artificial mexe no meu dinheiro?</summary>
+            <p>Não. Ela identifica os recebimentos e separa o que precisa de você. Ela não movimenta dinheiro.</p>
+          </details>
+          <details>
             <summary>Preciso trocar de contador?</summary>
-            <p>Não. No plano NOUWE você usa só o sistema e continua com o seu contador.</p>
+            <p>Não. No plano só com o sistema, por <span data-preco>R$ 99</span> por mês, você continua com o seu contador.</p>
+          </details>
+          <details>
+            <summary>O que o contador faz por mim?</summary>
+            <p>Cuida dos impostos da sua empresa e faz as guias e as declarações mensais. Custa <span data-preco-completo>R$ 249</span> por mês, já com o sistema, em uma cobrança só.</p>
           </details>
           <details>
             <summary>A contabilidade é de outra empresa?</summary>
@@ -1115,8 +1008,8 @@
     <section class="final" id="comecar" aria-labelledby="t-final">
       <div class="larg final-dentro">
         <h2 id="t-final">Menos tempo administrando. Mais tempo fazendo o que realmente importa.</h2>
-        <p class="intro">Conte como é o seu dia de atendimento. A gente mostra qual dos dois planos serve para você.</p>
-        <a class="botao grande" id="botao-final" data-zap="Olá! Quero contratar a NOUWE. Qual plano serve para mim?" href="#preco"><span>Chamar no WhatsApp</span></a>
+        <p class="intro">Conte como é o seu dia de atendimento. A gente mostra o sistema funcionando e qual dos dois planos serve para você.</p>
+        <div class="acoes"><a class="botao grande" id="botao-final" data-zap="Olá! Quero contratar a NOUWE. Qual plano serve para mim?" href="#preco"><span>Chamar no WhatsApp</span></a><a class="botao grande vazado" href="#preco"><span>Comparar os planos</span></a></div>
       </div>
     </section>
   </main>
@@ -1125,9 +1018,9 @@
   <footer class="rodape">
     <div class="larg rodape-grade">
       <div class="rodape-marca"><img class="so-escuro" src="assets/logo-nouwe.svg" width="326" height="58" alt="NOUWE, inteligência que executa." loading="lazy"><img class="so-claro" src="assets/logo-nouwe-claro.svg" width="326" height="58" alt="NOUWE, inteligência que executa." loading="lazy">
-        <p>Sistema de gestão para profissionais da saúde, do bem-estar e da beleza, com ou sem contabilidade.</p>
+        <p>Sistema de gestão e contabilidade para profissionais da saúde, do bem-estar e da beleza.</p>
       </div>
-      <nav aria-label="Rodapé"><a href="#contabilidade">Contabilidade</a><a href="#funcionalidades">Funcionalidades</a><a href="#preco">Preço</a><a href="#financeiro">Financeiro</a><a href="#inteligencia">Inteligência artificial</a><a href="#para-quem">Para quem é</a></nav>
+      <nav aria-label="Rodapé"><a href="#testar">Testar</a><a href="#contabilidade">Contabilidade</a><a href="#preco">Planos</a><a href="#inteligencia">O sistema</a><a href="#para-quem">Para quem é</a></nav>
       <!-- Preenchido pelo script.js somente com os canais informados em CONTATO -->
       <ul class="rodape-contato" id="rodape-contato" hidden></ul>
     </div>

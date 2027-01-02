@@ -40,34 +40,20 @@ window.Fundo = (() => {
     ${RUIDO}
     void main(){
       vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-      float lado = min(uRes.x, uRes.y);
-      vec2 p = px / lado, m = uMira / lado;
-      vec2 q = p + vec2(0., uRola * .22);
-      float solto = mix(1., .22, uOrdem);
-      // o ponteiro empurra os fios de leve
-      float perto = exp(-dot(p - m, p - m) * 9.);
-      float a = r(q * vec2(1.1, 1.5) + vec2(uT * .035, uT * .02));
-      float b = r(q * vec2(2.3, 2.9) - vec2(uT * .05, a * 1.4));
-      float v = (q.y + (a - .5) * 1.15 * solto + (b - .5) * .34 * solto + perto * .035) * 24.;
-      float f = fract(v), d = min(f, 1. - f), w = fwidth(v);
-      float fio = (1. - smoothstep(w * .45, w * 1.5, d)) * smoothstep(1.1, .35, w);
-      float halo = exp(-d * 9.);
-      float id = floor(v + .5);
-      // áreas de respiro, para o texto nunca disputar com os fios
-      float zona = smoothstep(.34, .78, r(q * vec2(.9, .8) + vec2(3.7, uT * .03)));
-      // luz que corre ao longo de cada fio
-      float corre = fract(p.x * .32 - uT * (.045 + .05 * h(vec2(id, 3.))) + h(vec2(id, 9.)));
-      float pulso = pow(smoothstep(.72, 1., corre), 3.) * step(.55, h(vec2(id, 5.)));
-      float raio = length(px - uOndaC) / length(uRes), anel = exp(-pow((raio - uOnda) * 13., 2.)) * step(.001, uOnda) * (1. - uOnda);
-      float luz = (.16 * zona + .05 + pulso * .8 * (.15 + zona) + anel * 1.5 + perto * .22) * uForca;
+      vec2 uv = px / max(uRes, vec2(1.));
+      // fundo limpo e calmo: apenas um brilho ambiente suave, sem linhas nem pulsos distraindo a leitura
+      float d1 = length((uv - vec2(.78 + sin(uT * .08) * .04, .18 + cos(uT * .06) * .03)) * vec2(1.15, 1.35));
+      float d2 = length((uv - vec2(.16 + cos(uT * .07) * .04, .82 + sin(uT * .05) * .03)) * vec2(1.15, 1.35));
+      float g1 = exp(-d1 * d1 * 2.2);
+      float g2 = exp(-d2 * d2 * 2.4);
 
-      float g1 = r(q * .75 + vec2(uT * .02, 1.)), g2 = r(q * .6 + vec2(9., -uT * .018));
-      vec3 escuro = mix(vec3(.027, .020, .055), vec3(.098, .058, .225), g1 * g1 * .95);
-      escuro += vec3(.05, .06, .20) * g2 * g2 * .55;
-      escuro += vec3(.61, .50, .94) * fio * luz + vec3(.42, .32, .82) * halo * (pulso * .10 + anel * .5) * uForca;
-      vec3 claro = mix(vec3(.976, .969, .998), vec3(.878, .846, .985), g1 * g1 * .9);
-      claro = mix(claro, vec3(.84, .88, 1.), g2 * g2 * .45);
-      claro = mix(claro, vec3(.42, .29, .80), clamp(fio * luz * .75 + halo * (pulso * .05 + anel * .3) * uForca, 0., .8));
+      vec3 escuro = vec3(.027, .020, .055);
+      escuro += vec3(.062, .038, .135) * g1 + vec3(.032, .030, .095) * g2;
+
+      vec3 claro = vec3(.976, .969, .998);
+      claro = mix(claro, vec3(.922, .900, .988), g1 * .75);
+      claro = mix(claro, vec3(.905, .925, .995), g2 * .45);
+
       cor = vec4(mix(escuro, claro, uTema) + (h(gl_FragCoord.xy) - .5) / 255., 1.);
     }`;
 
@@ -108,7 +94,7 @@ window.Fundo = (() => {
       float tam = mix(mix(1. + 2.1 * prof * s.w, mix(1.2 + 1.7 * s.w, 1.15 + .5 * s.x + .7 * bate, alinhada), naCorrente), clamp(uN.z / uDpr * .0042, 1.15, 3.4) * (.7 + .7 * s.x) * (1. + luz * .7) * (1. + .35 * uTema), m);
       gl_PointSize = max(tam * uDpr * 2., 1.);
       // as partículas que só existem para o N acendem e apagam aos poucos, nunca de uma vez
-      float aSolta = (.12 + .5 * prof * s.y) * (.6 + .4 * sin(uT * (.6 + s.x) + s.y * 20.)) * mix(1., max(uDenso, smoothstep(0., .5, uForma)), extra);
+      float aSolta = (.05 + .14 * prof * s.y) * (.7 + .3 * sin(uT * (.4 + s.x * .6) + s.y * 20.)) * mix(1., max(uDenso, smoothstep(0., .5, uForma)), extra);
       float aCorre = mix((.5 + .5 * s.w) * mix(.2, 1., smoothstep(uCaos.y - 90., uCaos.y + 30., solta.x / uDpr)), .5 + .5 * bate, alinhada) * smoothstep(0., .03, corre) * smoothstep(1., .97, corre) * smoothstep(uFrente * 1.08, uFrente * 1.08 - .07, corre) * uFluxo;
       vA = mix(mix(aSolta, aCorre, naCorrente), (.42 + .5 * luz + .3 * uTema * (1. - luz)) * (.55 + .45 * uBrilho) * uPo, m);
       vec3 e = mix(vec3(.55, .44, .92), vec3(.86, .80, 1.), max(luz * m, s.y * s.y * .7));
@@ -182,8 +168,8 @@ window.Fundo = (() => {
     gl.blendFunc(gl.SRC_ALPHA, e.tema > .5 ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE); gl.useProgram(pontos.p); gl.bindVertexArray(vaoP); u = pontos.u;
     gl.uniform2f(u.uRes, w, h); gl.uniform2f(u.uMira, mira.x * dpr, mira.y * dpr); gl.uniform3f(u.uN, e.x * dpr, e.y * dpr, e.larg * dpr);
     gl.uniform1f(u.uT, t); gl.uniform1f(u.uRola, rola); gl.uniform1f(u.uForma, e.forma); gl.uniform1f(u.uGiro, e.giro); gl.uniform1f(u.uDpr, dpr); gl.uniform1f(u.uBrilho, e.brilho); gl.uniform1f(u.uTema, e.tema);
-    // soltas, bastam poucas; as outras só entram na conta quando o N existe
-    const base = Math.round(usados * .09); gl.uniform1f(u.uBase, base); gl.uniform1f(u.uDenso, e.denso); gl.uniform1f(u.uPo, e.po);
+    // soltas, ficam bem poucas e discretas; as outras só entram na conta quando o N existe
+    const base = Math.round(usados * .04); gl.uniform1f(u.uBase, base); gl.uniform1f(u.uDenso, e.denso); gl.uniform1f(u.uPo, e.po);
     gl.uniform1f(u.uFluxo, e.fluxo); gl.uniform1f(u.uFrente, e.frente); gl.uniform2fv(u.uPalco, e.palco); gl.uniform2fv(u.uPorta, e.porta); gl.uniform3fv(u.uCaos, e.caos); gl.uniform2fv(u['uTrilho[0]'], e.trilho);
     gl.drawArrays(gl.POINTS, 0, e.forma > 0 || e.denso > 0 || e.fluxo > 0 ? usados : base);
   };
